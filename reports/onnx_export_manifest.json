@@ -1,0 +1,688 @@
+{
+  "intact_jepa_encoder": {
+    "onnx": "artifacts/onnx/intact_jepa_encoder.onnx",
+    "size_bytes": 25255834,
+    "opset": 17,
+    "inputs": {
+      "pixels": [
+        1,
+        3,
+        224,
+        224
+      ]
+    },
+    "output_shape": [
+      1,
+      192
+    ],
+    "num_nodes": 436,
+    "op_histogram": {
+      "Add": 38,
+      "Concat": 1,
+      "Conv": 1,
+      "Div": 13,
+      "Erf": 13,
+      "Gemm": 74,
+      "LayerNormalization": 25,
+      "MatMul": 24,
+      "Mul": 38,
+      "Reshape": 146,
+      "Slice": 2,
+      "Softmax": 12,
+      "Transpose": 49
+    },
+    "ort_vs_upstream_pt": {
+      "pass": true,
+      "finite": true,
+      "nonzero": true,
+      "numel": 192,
+      "cosine": 0.9999999999766213,
+      "lsq_gain": 1.000005904126373,
+      "norm_ratio": 1.000005904149752,
+      "relative_l2": 9.03421079521075e-06,
+      "max_abs_err": 3.910064697265625e-05,
+      "rmse": 1.1609353764544273e-05,
+      "truth_absmax": 4.392230987548828,
+      "device_absmax": 4.392270088195801,
+      "device_sha256": "7b1008b4d2464c671754bc9697a2c2e7a02d9d3e7dc460e4459101f3f3c26a2b",
+      "truth_sha256": "69af987bf9fb01476b372c982b1fcf14b785f066c79e9b6c132bfccb809083de"
+    }
+  },
+  "intact_jepa_encoder_patch": {
+    "onnx": "artifacts/onnx/intact_jepa_encoder_patch.onnx",
+    "size_bytes": 25256026,
+    "opset": 17,
+    "inputs": {
+      "patches": [
+        1,
+        256,
+        588
+      ]
+    },
+    "output_shape": [
+      1,
+      192
+    ],
+    "num_nodes": 436,
+    "op_histogram": {
+      "Add": 38,
+      "Concat": 1,
+      "Div": 13,
+      "Erf": 13,
+      "Gemm": 75,
+      "LayerNormalization": 25,
+      "MatMul": 24,
+      "Mul": 38,
+      "Reshape": 147,
+      "Slice": 2,
+      "Softmax": 12,
+      "Transpose": 48
+    },
+    "ort_vs_upstream_pt": {
+      "pass": true,
+      "finite": true,
+      "nonzero": true,
+      "numel": 192,
+      "cosine": 0.9999999999952331,
+      "lsq_gain": 1.0000000940901905,
+      "norm_ratio": 1.0000000940949572,
+      "relative_l2": 3.0890261137729584e-06,
+      "max_abs_err": 1.055002212524414e-05,
+      "rmse": 3.969532896190197e-06,
+      "truth_absmax": 4.392230987548828,
+      "device_absmax": 4.39223051071167,
+      "device_sha256": "936912795b375655be672e3e1512a96546e03b8adf193d5eb378d2182e44f86c",
+      "truth_sha256": "69af987bf9fb01476b372c982b1fcf14b785f066c79e9b6c132bfccb809083de"
+    }
+  },
+  "intact_jepa_actor": {
+    "onnx": "artifacts/onnx/intact_jepa_actor.onnx",
+    "size_bytes": 12284355,
+    "opset": 17,
+    "inputs": {
+      "z_cur": [
+        1,
+        192
+      ],
+      "z_goal": [
+        1,
+        192
+      ],
+      "prev_action": [
+        1,
+        10
+      ]
+    },
+    "output_shape": [
+      1,
+      10
+    ],
+    "num_nodes": 31,
+    "op_histogram": {
+      "Add": 3,
+      "Concat": 1,
+      "Div": 3,
+      "Erf": 3,
+      "Gemm": 7,
+      "LayerNormalization": 3,
+      "Mul": 8,
+      "Sigmoid": 1,
+      "Slice": 1,
+      "Sub": 1
+    },
+    "ort_vs_upstream_pt": {
+      "pass": true,
+      "finite": true,
+      "nonzero": true,
+      "numel": 10,
+      "cosine": 0.9999999999998455,
+      "lsq_gain": 1.000000128182397,
+      "norm_ratio": 1.0000001281825515,
+      "relative_l2": 5.705853887762225e-07,
+      "max_abs_err": 4.172325134277344e-07,
+      "rmse": 2.3295429045990472e-07,
+      "truth_absmax": 0.4193924367427826,
+      "device_absmax": 0.4193926155567169,
+      "device_sha256": "7d7aa06a6faf04a92395bd18b6cb3fef593ac91a0f9f8f66a15fdd0eeee7d014",
+      "truth_sha256": "62d98b4649b8fee2278265590497ab27f29b4946a86e264bcaf917f4d75f1d29"
+    }
+  },
+  "intact_jepa_predictor": {
+    "onnx": "artifacts/onnx/intact_jepa_predictor.onnx",
+    "size_bytes": 47061420,
+    "opset": 17,
+    "inputs": {
+      "emb_ctx": [
+        1,
+        3,
+        192
+      ],
+      "act_ctx": [
+        1,
+        3,
+        10
+      ]
+    },
+    "output_shape": [
+      1,
+      3,
+      192
+    ],
+    "num_nodes": 341,
+    "op_histogram": {
+      "Add": 50,
+      "Div": 7,
+      "Erf": 7,
+      "Gemm": 29,
+      "LayerNormalization": 25,
+      "MatMul": 18,
+      "Mul": 46,
+      "Reshape": 73,
+      "Sigmoid": 2,
+      "Slice": 54,
+      "Softmax": 6,
+      "Transpose": 24
+    },
+    "ort_vs_upstream_pt": {
+      "pass": true,
+      "finite": true,
+      "nonzero": true,
+      "numel": 576,
+      "cosine": 0.999999999999909,
+      "lsq_gain": 1.0000000535856122,
+      "norm_ratio": 1.0000000535857032,
+      "relative_l2": 4.316044377911805e-07,
+      "max_abs_err": 1.9073486328125e-06,
+      "rmse": 4.021236434571558e-07,
+      "truth_absmax": 3.602459192276001,
+      "device_absmax": 3.602459669113159,
+      "device_sha256": "8a9d28360f482e637819d3c873c9dfb8eafe1c6d1cee88a623b92bfe5137a0bb",
+      "truth_sha256": "4efe594991e52ef0aaff899ec6cd21022d6d4f54e54af95b52fd3b7161fd7692"
+    }
+  },
+  "sadl_encoder": {
+    "onnx": "artifacts/onnx/sadl_encoder.onnx",
+    "size_bytes": 25255834,
+    "opset": 17,
+    "inputs": {
+      "pixels": [
+        1,
+        3,
+        224,
+        224
+      ]
+    },
+    "output_shape": [
+      1,
+      192
+    ],
+    "num_nodes": 436,
+    "op_histogram": {
+      "Add": 38,
+      "Concat": 1,
+      "Conv": 1,
+      "Div": 13,
+      "Erf": 13,
+      "Gemm": 74,
+      "LayerNormalization": 25,
+      "MatMul": 24,
+      "Mul": 38,
+      "Reshape": 146,
+      "Slice": 2,
+      "Softmax": 12,
+      "Transpose": 49
+    },
+    "ort_vs_upstream_pt": {
+      "pass": true,
+      "finite": true,
+      "nonzero": true,
+      "numel": 192,
+      "cosine": 0.9999999999996798,
+      "lsq_gain": 1.0000003327300937,
+      "norm_ratio": 1.0000003327304139,
+      "relative_l2": 8.668325671010875e-07,
+      "max_abs_err": 4.5299530029296875e-06,
+      "rmse": 8.900965482215984e-07,
+      "truth_absmax": 3.081146717071533,
+      "device_absmax": 3.081151247024536,
+      "device_sha256": "41348c93e1009b3e518153723420d3a447c1883f8fe265ede08f21615480da3e",
+      "truth_sha256": "8abf2ead46ff27fbbe78aa1e008a665cb5caf4f12ac115a476ed653d33c54eda"
+    }
+  },
+  "sadl_encoder_patch": {
+    "onnx": "artifacts/onnx/sadl_encoder_patch.onnx",
+    "size_bytes": 25256026,
+    "opset": 17,
+    "inputs": {
+      "patches": [
+        1,
+        256,
+        588
+      ]
+    },
+    "output_shape": [
+      1,
+      192
+    ],
+    "num_nodes": 436,
+    "op_histogram": {
+      "Add": 38,
+      "Concat": 1,
+      "Div": 13,
+      "Erf": 13,
+      "Gemm": 75,
+      "LayerNormalization": 25,
+      "MatMul": 24,
+      "Mul": 38,
+      "Reshape": 147,
+      "Slice": 2,
+      "Softmax": 12,
+      "Transpose": 48
+    },
+    "ort_vs_upstream_pt": {
+      "pass": true,
+      "finite": true,
+      "nonzero": true,
+      "numel": 192,
+      "cosine": 0.9999999999997161,
+      "lsq_gain": 1.0000002485251314,
+      "norm_ratio": 1.0000002485254151,
+      "relative_l2": 7.93416682991115e-07,
+      "max_abs_err": 4.291534423828125e-06,
+      "rmse": 8.147103346538946e-07,
+      "truth_absmax": 3.081146717071533,
+      "device_absmax": 3.081151008605957,
+      "device_sha256": "f195dda7590956b8144db04a172ec61ff8523d5aad5b0c168db5099c676d5b93",
+      "truth_sha256": "8abf2ead46ff27fbbe78aa1e008a665cb5caf4f12ac115a476ed653d33c54eda"
+    }
+  },
+  "sadl_actor": {
+    "onnx": "artifacts/onnx/sadl_actor.onnx",
+    "size_bytes": 7493524,
+    "opset": 17,
+    "inputs": {
+      "z_cur": [
+        1,
+        192
+      ],
+      "z_goal": [
+        1,
+        192
+      ],
+      "prev_action": [
+        1,
+        10
+      ]
+    },
+    "output_shape": [
+      1,
+      10
+    ],
+    "num_nodes": 152,
+    "op_histogram": {
+      "Add": 15,
+      "Concat": 7,
+      "Div": 5,
+      "Erf": 5,
+      "Gather": 1,
+      "Gemm": 19,
+      "LayerNormalization": 10,
+      "MatMul": 6,
+      "Mul": 15,
+      "Reshape": 37,
+      "Sigmoid": 1,
+      "Slice": 12,
+      "Softmax": 3,
+      "Sub": 1,
+      "Transpose": 12,
+      "Unsqueeze": 3
+    },
+    "ort_vs_upstream_pt": {
+      "pass": true,
+      "finite": true,
+      "nonzero": true,
+      "numel": 10,
+      "cosine": 0.9999999999998173,
+      "lsq_gain": 0.9999998670758987,
+      "norm_ratio": 0.9999998670760815,
+      "relative_l2": 6.191299006856446e-07,
+      "max_abs_err": 5.960464477539062e-07,
+      "rmse": 2.187985759136397e-07,
+      "truth_absmax": 0.48663491010665894,
+      "device_absmax": 0.4866343140602112,
+      "device_sha256": "f3e5673c59f5d658535541bed8077b02842dc602035d04738d4bc88902e07b5c",
+      "truth_sha256": "ac83fedacfeac6461dc472be4ab79a4f4958b687fa12ab97d548a667db37bca2"
+    }
+  },
+  "sadl_predictor": {
+    "onnx": "artifacts/onnx/sadl_predictor.onnx",
+    "size_bytes": 7588774,
+    "opset": 17,
+    "inputs": {
+      "emb_ctx": [
+        1,
+        3,
+        192
+      ],
+      "act_ctx": [
+        1,
+        3,
+        10
+      ]
+    },
+    "output_shape": [
+      1,
+      3,
+      192
+    ],
+    "num_nodes": 229,
+    "op_histogram": {
+      "Add": 14,
+      "Concat": 22,
+      "Div": 4,
+      "Erf": 4,
+      "Gemm": 19,
+      "LayerNormalization": 8,
+      "MatMul": 12,
+      "Mul": 15,
+      "Reshape": 46,
+      "Sigmoid": 1,
+      "Slice": 57,
+      "Softmax": 6,
+      "Transpose": 21
+    },
+    "ort_vs_upstream_pt": {
+      "pass": true,
+      "finite": true,
+      "nonzero": true,
+      "numel": 576,
+      "cosine": 0.9999999999998566,
+      "lsq_gain": 0.9999999697010643,
+      "norm_ratio": 0.9999999697012079,
+      "relative_l2": 5.370106161173775e-07,
+      "max_abs_err": 2.6226043701171875e-06,
+      "rmse": 5.437138708983558e-07,
+      "truth_absmax": 3.9491419792175293,
+      "device_absmax": 3.94914174079895,
+      "device_sha256": "c104a9693a20cdcefc1f71ae02dfbd94ac3abe4199e2f5cf2f5a323e716e6e57",
+      "truth_sha256": "cfed82dcbe40c64d5b5f939e0fd3539e37abe9083b66e6cde37a969e4bf0c9c8"
+    }
+  },
+  "iz18m_encoder_3view": {
+    "onnx": "artifacts/onnx/iz18m_encoder_3view.onnx",
+    "size_bytes": 27020959,
+    "opset": 17,
+    "inputs": {
+      "cam_left": [
+        1,
+        3,
+        224,
+        224
+      ],
+      "cam_head": [
+        1,
+        3,
+        224,
+        224
+      ],
+      "cam_right": [
+        1,
+        3,
+        224,
+        224
+      ]
+    },
+    "output_shape": [
+      1,
+      192
+    ],
+    "num_nodes": 1301,
+    "op_histogram": {
+      "Add": 113,
+      "Concat": 4,
+      "Conv": 3,
+      "Div": 37,
+      "Erf": 37,
+      "Gemm": 218,
+      "LayerNormalization": 76,
+      "MatMul": 72,
+      "Mul": 110,
+      "Reshape": 439,
+      "Slice": 6,
+      "Softmax": 36,
+      "Transpose": 147,
+      "Unsqueeze": 3
+    },
+    "ort_vs_upstream_pt": {
+      "pass": true,
+      "finite": true,
+      "nonzero": true,
+      "numel": 192,
+      "cosine": 0.9999999999996186,
+      "lsq_gain": 0.9999999931292167,
+      "norm_ratio": 0.9999999931295982,
+      "relative_l2": 8.734921805261474e-07,
+      "max_abs_err": 1.1920928955078125e-06,
+      "rmse": 3.3935669350541456e-07,
+      "truth_absmax": 1.2706838846206665,
+      "device_absmax": 1.2706844806671143,
+      "device_sha256": "b31a847568e3545a26ef942feb0507dd299d25935fc8f35c03adfb6a6cf72972",
+      "truth_sha256": "e5b8e6e47dda17ab0e23d29aec293e28cb9e640da2792e0a305c843eaec76b84"
+    }
+  },
+  "iz18m_vision_1view": {
+    "onnx": "artifacts/onnx/iz18m_vision_1view.onnx",
+    "size_bytes": 22100223,
+    "opset": 17,
+    "inputs": {
+      "cam": [
+        1,
+        3,
+        224,
+        224
+      ]
+    },
+    "output_shape": [
+      1,
+      192
+    ],
+    "num_nodes": 429,
+    "op_histogram": {
+      "Add": 37,
+      "Concat": 1,
+      "Conv": 1,
+      "Div": 12,
+      "Erf": 12,
+      "Gemm": 72,
+      "LayerNormalization": 25,
+      "MatMul": 24,
+      "Mul": 36,
+      "Reshape": 146,
+      "Slice": 2,
+      "Softmax": 12,
+      "Transpose": 49
+    },
+    "ort_vs_upstream_pt": {
+      "pass": true,
+      "finite": true,
+      "nonzero": true,
+      "numel": 192,
+      "cosine": 0.9999999999998835,
+      "lsq_gain": 0.9999997959184627,
+      "norm_ratio": 0.9999997959185792,
+      "relative_l2": 5.241501784523829e-07,
+      "max_abs_err": 1.7881393432617188e-06,
+      "rmse": 5.301148067361337e-07,
+      "truth_absmax": 3.02498197555542,
+      "device_absmax": 3.0249831676483154,
+      "device_sha256": "2695de1456a7adf6ff39544c948878be268eba1e96fba81dd317ae46e1d8ed9e",
+      "truth_sha256": "f2a610cfea5ca5f63307520ba1c3773d560e82b41bdc1546cb19150eec9c4268"
+    }
+  },
+  "iz18m_multiview_fusion": {
+    "onnx": "artifacts/onnx/iz18m_multiview_fusion.onnx",
+    "size_bytes": 4742868,
+    "opset": 17,
+    "inputs": {
+      "cls_left": [
+        1,
+        192
+      ],
+      "cls_head": [
+        1,
+        192
+      ],
+      "cls_right": [
+        1,
+        192
+      ]
+    },
+    "output_shape": [
+      1,
+      192
+    ],
+    "num_nodes": 14,
+    "op_histogram": {
+      "Add": 2,
+      "Concat": 1,
+      "Div": 1,
+      "Erf": 1,
+      "Gemm": 2,
+      "LayerNormalization": 1,
+      "Mul": 2,
+      "Reshape": 1,
+      "Unsqueeze": 3
+    },
+    "ort_vs_upstream_pt": {
+      "pass": true,
+      "finite": true,
+      "nonzero": true,
+      "numel": 192,
+      "cosine": 0.9999999999995693,
+      "lsq_gain": 1.000000126554501,
+      "norm_ratio": 1.0000001265549319,
+      "relative_l2": 9.368285483545113e-07,
+      "max_abs_err": 1.3113021850585938e-06,
+      "rmse": 3.6396323360280806e-07,
+      "truth_absmax": 1.2706838846206665,
+      "device_absmax": 1.270685076713562,
+      "device_sha256": "351d7a4d02519ab2a8191a452fd120892317b612d69778fcf3f8540c2147c8d4",
+      "truth_sha256": "e5b8e6e47dda17ab0e23d29aec293e28cb9e640da2792e0a305c843eaec76b84"
+    }
+  },
+  "iz18m_actor": {
+    "onnx": "artifacts/onnx/iz18m_actor.onnx",
+    "size_bytes": 12986792,
+    "opset": 17,
+    "inputs": {
+      "z_cur": [
+        1,
+        192
+      ],
+      "z_goal": [
+        1,
+        192
+      ],
+      "prev_action": [
+        1,
+        70
+      ],
+      "proprio": [
+        1,
+        14
+      ]
+    },
+    "output_shape": [
+      1,
+      70
+    ],
+    "num_nodes": 31,
+    "op_histogram": {
+      "Add": 3,
+      "Concat": 2,
+      "Div": 3,
+      "Erf": 3,
+      "Gemm": 6,
+      "LayerNormalization": 3,
+      "Mul": 8,
+      "Sigmoid": 1,
+      "Slice": 1,
+      "Sub": 1
+    },
+    "ort_vs_upstream_pt": {
+      "pass": true,
+      "finite": true,
+      "nonzero": true,
+      "numel": 70,
+      "cosine": 0.9999999999988747,
+      "lsq_gain": 0.9999992292483052,
+      "norm_ratio": 0.9999992292494306,
+      "relative_l2": 1.6867477807458563e-06,
+      "max_abs_err": 1.2908130884170532e-06,
+      "rmse": 6.186858648403338e-07,
+      "truth_absmax": 0.876333475112915,
+      "device_absmax": 0.876332700252533,
+      "device_sha256": "ad62570f2214b2772363499472a0d1f3efeb0111c115a065620548f77379e109",
+      "truth_sha256": "03315a76bceb1443668b82c1c4e321ee77a4a0ef6fae5721e52e774db4e1b646"
+    }
+  },
+  "iz18m_predictor": {
+    "onnx": "artifacts/onnx/iz18m_predictor.onnx",
+    "size_bytes": 35158267,
+    "opset": 17,
+    "inputs": {
+      "emb_ctx": [
+        1,
+        3,
+        192
+      ],
+      "act_ctx": [
+        1,
+        3,
+        70
+      ],
+      "proprio_ctx": [
+        1,
+        3,
+        14
+      ]
+    },
+    "output_shape": [
+      1,
+      3,
+      192
+    ],
+    "num_nodes": 288,
+    "op_histogram": {
+      "Add": 42,
+      "Concat": 1,
+      "Div": 6,
+      "Erf": 6,
+      "Gemm": 24,
+      "LayerNormalization": 22,
+      "MatMul": 15,
+      "Mul": 39,
+      "Reshape": 61,
+      "Sigmoid": 2,
+      "Slice": 45,
+      "Softmax": 5,
+      "Transpose": 20
+    },
+    "ort_vs_upstream_pt": {
+      "pass": true,
+      "finite": true,
+      "nonzero": true,
+      "numel": 576,
+      "cosine": 0.9999999999997695,
+      "lsq_gain": 0.9999998894665453,
+      "norm_ratio": 0.9999998894667759,
+      "relative_l2": 6.882928743704588e-07,
+      "max_abs_err": 1.0728836059570312e-06,
+      "rmse": 2.494291650376374e-07,
+      "truth_absmax": 1.1987242698669434,
+      "device_absmax": 1.1987240314483643,
+      "device_sha256": "4d189f3b5131d3c0678100aff88bba0d13766eb9030ec15cf8dbcb13c5cc6b43",
+      "truth_sha256": "a6feef7776f3d4c5216762e1b952b221b499ab463f3f496e2778641925f05d6f"
+    }
+  }
+}

@@ -1,0 +1,5292 @@
+{
+  "models": {
+    "sadl_encoder": {
+      "cm1": {
+        "name": "sadl_encoder",
+        "onnx": "artifacts/onnx/sadl_encoder.onnx",
+        "om": "artifacts/om/sadl_encoder_cm1.om",
+        "compile_mode": 1,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 8.86,
+        "ok": true,
+        "om_bytes": 7359184,
+        "warn_count": 25,
+        "sample_warns": [
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.2/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000]."
+        ],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/sadl_encoder_cm1.atc.log",
+        "model_desc": {
+          "inputs": [
+            {
+              "size": 602112,
+              "stride": 896,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                224,
+                224
+              ]
+            },
+            {
+              "size": 48,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                12
+              ]
+            },
+            {
+              "size": 1307648,
+              "stride": 1307648,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                326912
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 4,
+            "passed": 4,
+            "all_pass": true,
+            "cosine_min": 0.999887658151249,
+            "cosine_mean": 0.9999026392372651,
+            "lsq_gain_min": 1.0130174368439955,
+            "lsq_gain_max": 1.0177252166282624,
+            "norm_ratio_min": 1.0131138891767335,
+            "norm_ratio_max": 1.0178165699474435,
+            "relative_l2_max": 0.022363738575076685,
+            "relative_l2_mean": 0.020786363716147897,
+            "max_abs_err_worst": 0.06861257553100586,
+            "rmse_max": 0.023520756210314964,
+            "rmse_mean": 0.019888013966674216,
+            "liveness_all_pass": true
+          },
+          "per_sample": [
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9999047961598706,
+              "lsq_gain": 1.0130174368439955,
+              "norm_ratio": 1.0131138891767335,
+              "relative_l2": 0.01910179977948812,
+              "max_abs_err": 0.06861257553100586,
+              "rmse": 0.018884828249721562,
+              "truth_absmax": 4.315128326416016,
+              "device_absmax": 4.37109375,
+              "device_sha256": "82a22f39061d497abc0986268b51536700f2e062f4c6f82fa980c5abebb8ae64",
+              "truth_sha256": "b2d405d6ca75e302b597bd4ce21ccb929150e7612da2869b1be3857846f80766"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.999887658151249,
+              "lsq_gain": 1.0153523785749827,
+              "norm_ratio": 1.0154664579542136,
+              "relative_l2": 0.021618743721871607,
+              "max_abs_err": 0.06089615821838379,
+              "rmse": 0.023520756210314964,
+              "truth_absmax": 3.984219551086426,
+              "device_absmax": 4.02734375,
+              "device_sha256": "228c12d4a913fff2f360d448352e5ed78aa1a6dc92bf62db296854f69e00c793",
+              "truth_sha256": "f5633c6a2e0665001ea4079eb34521c1fe61d805871cafa902bc52f9687afd13"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9999078568450134,
+              "lsq_gain": 1.0145850359630182,
+              "norm_ratio": 1.014678531644221,
+              "relative_l2": 0.02006117278815517,
+              "max_abs_err": 0.06085836887359619,
+              "rmse": 0.019285561048614668,
+              "truth_absmax": 2.9009077548980713,
+              "device_absmax": 2.947265625,
+              "device_sha256": "8ab6e5423298c3914de0b0227b8707eb1b0d75bad5d5f99dfef7d57626d897d2",
+              "truth_sha256": "a2d210a08e89909c0c85e0b6010b053ef52a12624c0a1ffd254038ecc7b8c28d"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9999102457929273,
+              "lsq_gain": 1.0177252166282624,
+              "norm_ratio": 1.0178165699474435,
+              "relative_l2": 0.022363738575076685,
+              "max_abs_err": 0.05549168586730957,
+              "rmse": 0.017860910358045677,
+              "truth_absmax": 2.6163833141326904,
+              "device_absmax": 2.671875,
+              "device_sha256": "20538b3e6dd3c5855c51467536020e17807aaf4c1196f865a0f4ccface83b38b",
+              "truth_sha256": "3fca2c7768275985a555c01e181f2a97a77f02c1f97eaf1ddd1d566f98545e89"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "pixels",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 1.228713998237925,
+              "delta_l2_ref": 1.2166482898324231,
+              "delta_direction_cosine": 0.9980162889135838,
+              "base_sha256": "82a22f39061d497abc0986268b51536700f2e062f4c6f82fa980c5abebb8ae64",
+              "pert_sha256": "975ffdc1ee793244eb2a587efca620c4205b56f6c3589675ff326874d99b4592"
+            }
+          ]
+        }
+      },
+      "cm0": {
+        "name": "sadl_encoder",
+        "onnx": "artifacts/onnx/sadl_encoder.onnx",
+        "om": "artifacts/om/sadl_encoder_cm0.om",
+        "compile_mode": 0,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 8.89,
+        "ok": true,
+        "om_bytes": 7180725,
+        "warn_count": 25,
+        "sample_warns": [
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.2/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000]."
+        ],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/sadl_encoder_cm0.atc.log",
+        "model_desc": {
+          "inputs": [
+            {
+              "size": 602112,
+              "stride": 896,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                224,
+                224
+              ]
+            },
+            {
+              "size": 48,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                12
+              ]
+            },
+            {
+              "size": 1110272,
+              "stride": 1110272,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                277568
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 4,
+            "passed": 1,
+            "all_pass": false,
+            "cosine_min": 0.9981482849834826,
+            "cosine_mean": 0.9987579884218211,
+            "lsq_gain_min": 0.9561059625193827,
+            "lsq_gain_max": 0.9848633226013206,
+            "norm_ratio_min": 0.9578796827118773,
+            "norm_ratio_max": 0.9858760560448223,
+            "relative_l2_max": 0.0729490336703725,
+            "relative_l2_mean": 0.057540980025436915,
+            "max_abs_err_worst": 0.21356582641601562,
+            "rmse_max": 0.07212042780007911,
+            "rmse_mean": 0.05507179689098495,
+            "liveness_all_pass": true
+          },
+          "per_sample": [
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9981482849834826,
+              "lsq_gain": 0.9561059625193827,
+              "norm_ratio": 0.9578796827118773,
+              "relative_l2": 0.0729490336703725,
+              "max_abs_err": 0.21356582641601562,
+              "rmse": 0.07212042780007911,
+              "truth_absmax": 4.315128326416016,
+              "device_absmax": 4.1015625,
+              "device_sha256": "9315e09708a7ffa7b89bf07015a82028667858f808143a00d94c7baf0bc7ec61",
+              "truth_sha256": "b2d405d6ca75e302b597bd4ce21ccb929150e7612da2869b1be3857846f80766"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9989727578458852,
+              "lsq_gain": 0.9848633226013206,
+              "norm_ratio": 0.9858760560448223,
+              "relative_l2": 0.04716940406505647,
+              "max_abs_err": 0.1636391580104828,
+              "rmse": 0.05131935823253208,
+              "truth_absmax": 3.984219551086426,
+              "device_absmax": 3.951171875,
+              "device_sha256": "488ae31d34f717657d7573e70ba62d000d173b09e722890f797dd9c9942e8143",
+              "truth_sha256": "f5633c6a2e0665001ea4079eb34521c1fe61d805871cafa902bc52f9687afd13"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9988936658973043,
+              "lsq_gain": 0.9691614884139885,
+              "norm_ratio": 0.970234892363035,
+              "relative_l2": 0.05507058680215088,
+              "max_abs_err": 0.16986548900604248,
+              "rmse": 0.05294142944539095,
+              "truth_absmax": 2.9009077548980713,
+              "device_absmax": 2.796875,
+              "device_sha256": "2c42742f940412825267ab6d05cbbf04f520dcc50051098b7b925281fa93c235",
+              "truth_sha256": "a2d210a08e89909c0c85e0b6010b053ef52a12624c0a1ffd254038ecc7b8c28d"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9990172449606121,
+              "lsq_gain": 0.9655451959177357,
+              "norm_ratio": 0.9664950237728919,
+              "relative_l2": 0.05497489556416781,
+              "max_abs_err": 0.14846467971801758,
+              "rmse": 0.04390597208593766,
+              "truth_absmax": 2.6163833141326904,
+              "device_absmax": 2.55078125,
+              "device_sha256": "b79a4ed2614f91d7888346ea5703ae576ee9428adb20cef326d06edc44642f9b",
+              "truth_sha256": "3fca2c7768275985a555c01e181f2a97a77f02c1f97eaf1ddd1d566f98545e89"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "pixels",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 1.3126062629524462,
+              "delta_l2_ref": 1.2166482898324231,
+              "delta_direction_cosine": 0.8829338802629887,
+              "base_sha256": "9315e09708a7ffa7b89bf07015a82028667858f808143a00d94c7baf0bc7ec61",
+              "pert_sha256": "0051fa7d090671d92df5febd70c738e1a828012e59d6885f725f4fb68c6589c3"
+            }
+          ]
+        }
+      }
+    },
+    "sadl_encoder_patch": {
+      "cm1": {
+        "name": "sadl_encoder_patch",
+        "onnx": "artifacts/onnx/sadl_encoder_patch.onnx",
+        "om": "artifacts/om/sadl_encoder_patch_cm1.om",
+        "compile_mode": 1,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 8.99,
+        "ok": true,
+        "om_bytes": 7171507,
+        "warn_count": 25,
+        "sample_warns": [
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.2/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000]."
+        ],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/sadl_encoder_patch_cm1.atc.log",
+        "model_desc": {
+          "inputs": [
+            {
+              "size": 602112,
+              "stride": 2352,
+              "dtype": 0,
+              "dims": [
+                1,
+                256,
+                588
+              ]
+            },
+            {
+              "size": 48,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                12
+              ]
+            },
+            {
+              "size": 1314816,
+              "stride": 1314816,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                328704
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 4,
+            "passed": 4,
+            "all_pass": true,
+            "cosine_min": 0.9998911153088024,
+            "cosine_mean": 0.9999025508298716,
+            "lsq_gain_min": 1.0142806225105157,
+            "lsq_gain_max": 1.0191255167038586,
+            "norm_ratio_min": 1.0143769497807738,
+            "norm_ratio_max": 1.0192101125096356,
+            "relative_l2_max": 0.023199569698305368,
+            "relative_l2_mean": 0.021722363870876484,
+            "max_abs_err_worst": 0.07355332374572754,
+            "rmse_max": 0.023644069824819737,
+            "rmse_mean": 0.02076344235949416,
+            "liveness_all_pass": true
+          },
+          "per_sample": [
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9999050379937369,
+              "lsq_gain": 1.0142806225105157,
+              "norm_ratio": 1.0143769497807738,
+              "relative_l2": 0.01998377405585709,
+              "max_abs_err": 0.07252001762390137,
+              "rmse": 0.01975677982926618,
+              "truth_absmax": 4.315126895904541,
+              "device_absmax": 4.37890625,
+              "device_sha256": "47f66bb58f879ae34d253acc1f763e2eb0d972389505e0ac25e5be831e84feff",
+              "truth_sha256": "02d37b0aa26ca418873861f27cc4a4fa40d2a27002aae7bf26bf62a7eb963c41"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9998911153088024,
+              "lsq_gain": 1.0157343755554047,
+              "norm_ratio": 1.0158449855229579,
+              "relative_l2": 0.021732084606164107,
+              "max_abs_err": 0.06066703796386719,
+              "rmse": 0.023644069824819737,
+              "truth_absmax": 3.984219789505005,
+              "device_absmax": 4.0390625,
+              "device_sha256": "842f1620c8415d2a5cffda3a8b2c249e7fccfe52f20a6b6498277e52ec1a8b25",
+              "truth_sha256": "2e34a46c5fdd86c767ec99af6ea26f07d5e165d5888cec1235c8599ed64b39bf"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9998970513576309,
+              "lsq_gain": 1.0164348511884373,
+              "norm_ratio": 1.0165395025501394,
+              "relative_l2": 0.021974027123179363,
+              "max_abs_err": 0.07355332374572754,
+              "rmse": 0.021124463122840408,
+              "truth_absmax": 2.9009077548980713,
+              "device_absmax": 2.951171875,
+              "device_sha256": "51e0506e3f9094f413dd600aff5b9b6b0e4f35b8101151a25b4701cba6102c51",
+              "truth_sha256": "9a1d1923c90d603605c63a85dcf48355b2d80df5f5cf66f0e991f9d78fddf0ef"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9999169986593162,
+              "lsq_gain": 1.0191255167038586,
+              "norm_ratio": 1.0192101125096356,
+              "relative_l2": 0.023199569698305368,
+              "max_abs_err": 0.05744314193725586,
+              "rmse": 0.018528456661050307,
+              "truth_absmax": 2.616384983062744,
+              "device_absmax": 2.673828125,
+              "device_sha256": "2ef50429e83d8ed7fb521c6ea7fcfee6affcd4fd3579db34edb0ee2d4ac14b4b",
+              "truth_sha256": "6dcc2dd9a0363424d3c9cb99b779bde58471977e0fc0cb4253ab21020329ebf4"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "patches",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 0.7477086201655009,
+              "delta_l2_ref": 0.77889343825645,
+              "delta_direction_cosine": 0.99470324409368,
+              "base_sha256": "47f66bb58f879ae34d253acc1f763e2eb0d972389505e0ac25e5be831e84feff",
+              "pert_sha256": "cf55cce8d011b67539bdc0d83e1ad03d29ca10536b8960d01966164d02e08df4"
+            }
+          ]
+        }
+      },
+      "cm0": {
+        "name": "sadl_encoder_patch",
+        "onnx": "artifacts/onnx/sadl_encoder_patch.onnx",
+        "om": "artifacts/om/sadl_encoder_patch_cm0.om",
+        "compile_mode": 0,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 9.0,
+        "ok": true,
+        "om_bytes": 7165077,
+        "warn_count": 25,
+        "sample_warns": [
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.2/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000]."
+        ],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/sadl_encoder_patch_cm0.atc.log",
+        "model_desc": {
+          "inputs": [
+            {
+              "size": 602112,
+              "stride": 2352,
+              "dtype": 0,
+              "dims": [
+                1,
+                256,
+                588
+              ]
+            },
+            {
+              "size": 48,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                12
+              ]
+            },
+            {
+              "size": 1064704,
+              "stride": 1064704,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                266176
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 4,
+            "passed": 1,
+            "all_pass": false,
+            "cosine_min": 0.998440866778085,
+            "cosine_mean": 0.9987625504364064,
+            "lsq_gain_min": 0.9568064043647707,
+            "lsq_gain_max": 0.9961536250484394,
+            "norm_ratio_min": 0.9579988766168023,
+            "norm_ratio_max": 0.9974447643838048,
+            "relative_l2_max": 0.06556495376740801,
+            "relative_l2_mean": 0.057028965163608135,
+            "max_abs_err_worst": 0.24659991264343262,
+            "rmse_max": 0.0648202062572379,
+            "rmse_mean": 0.05426281144499661,
+            "liveness_all_pass": false
+          },
+          "per_sample": [
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.998440866778085,
+              "lsq_gain": 0.9625440740743805,
+              "norm_ratio": 0.9640471520165821,
+              "relative_l2": 0.06556495376740801,
+              "max_abs_err": 0.24659991264343262,
+              "rmse": 0.0648202062572379,
+              "truth_absmax": 4.315126895904541,
+              "device_absmax": 4.15625,
+              "device_sha256": "5b2844c7d7114a7b673be0134d240b669fc0f5b2dfc12af84715556c61cd5ec9",
+              "truth_sha256": "02d37b0aa26ca418873861f27cc4a4fa40d2a27002aae7bf26bf62a7eb963c41"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9987055530476787,
+              "lsq_gain": 0.9961536250484394,
+              "norm_ratio": 0.9974447643838048,
+              "relative_l2": 0.05088032920279738,
+              "max_abs_err": 0.15111517906188965,
+              "rmse": 0.05535677217267647,
+              "truth_absmax": 3.984219789505005,
+              "device_absmax": 4.05078125,
+              "device_sha256": "971c4cd3af8c8f87d5bdf4b79f8863d60647b0375a8c00e78f074aa13b9251e8",
+              "truth_sha256": "2e34a46c5fdd86c767ec99af6ea26f07d5e165d5888cec1235c8599ed64b39bf"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9991485352083449,
+              "lsq_gain": 0.9752724417505049,
+              "norm_ratio": 0.9761035595644834,
+              "relative_l2": 0.04725754430188978,
+              "max_abs_err": 0.13869547843933105,
+              "rmse": 0.04543046416959313,
+              "truth_absmax": 2.9009077548980713,
+              "device_absmax": 2.857421875,
+              "device_sha256": "36caed6646dabf2e7e724cc06622be57dd2353d5482ade52e99845eb90370736",
+              "truth_sha256": "9a1d1923c90d603605c63a85dcf48355b2d80df5f5cf66f0e991f9d78fddf0ef"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9987552467115172,
+              "lsq_gain": 0.9568064043647707,
+              "norm_ratio": 0.9579988766168023,
+              "relative_l2": 0.06441303338233736,
+              "max_abs_err": 0.166093111038208,
+              "rmse": 0.05144380318047894,
+              "truth_absmax": 2.616384983062744,
+              "device_absmax": 2.53125,
+              "device_sha256": "58a396ee81ee86e2b721d145ae9e5c01af7b7208bd02f3219be1e165e313ddff",
+              "truth_sha256": "6dcc2dd9a0363424d3c9cb99b779bde58471977e0fc0cb4253ab21020329ebf4"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "patches",
+              "moved": true,
+              "pass": false,
+              "delta_l2_device": 1.6340220566900188,
+              "delta_l2_ref": 0.77889343825645,
+              "delta_direction_cosine": 0.6702687427612865,
+              "base_sha256": "5b2844c7d7114a7b673be0134d240b669fc0f5b2dfc12af84715556c61cd5ec9",
+              "pert_sha256": "6db8d0f47946d3fe87274eb600c199e87c575a63ef3315fd3f416671869d38dc"
+            }
+          ]
+        }
+      }
+    },
+    "sadl_actor": {
+      "cm1": {
+        "name": "sadl_actor",
+        "onnx": "artifacts/onnx/sadl_actor.onnx",
+        "om": "artifacts/om/sadl_actor_cm1.om",
+        "compile_mode": 1,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 0.84,
+        "ok": true,
+        "om_bytes": 2732479,
+        "warn_count": 0,
+        "sample_warns": [],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/sadl_actor_cm1.atc.log",
+        "model_desc": {
+          "inputs": [
+            {
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "size": 48,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                10
+              ]
+            },
+            {
+              "size": 64,
+              "stride": 64,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                16
+              ]
+            },
+            {
+              "size": 14080,
+              "stride": 14080,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                3520
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "size": 48,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                10
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 4,
+            "passed": 0,
+            "all_pass": false,
+            "cosine_min": 0.9413483213415414,
+            "cosine_mean": 0.9638651622018907,
+            "lsq_gain_min": 0.794976143465906,
+            "lsq_gain_max": 1.118588008183947,
+            "norm_ratio_min": 0.8074732132290638,
+            "norm_ratio_max": 1.182719210360637,
+            "relative_l2_max": 0.4020556108154625,
+            "relative_l2_mean": 0.2975023567789617,
+            "max_abs_err_worst": 0.34638264775276184,
+            "rmse_max": 0.14843827784800367,
+            "rmse_mean": 0.1170447051692278,
+            "liveness_all_pass": false
+          },
+          "per_sample": [
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 10,
+              "cosine": 0.9845232392128743,
+              "lsq_gain": 0.794976143465906,
+              "norm_ratio": 0.8074732132290638,
+              "relative_l2": 0.24911985699790623,
+              "max_abs_err": 0.21905618906021118,
+              "rmse": 0.124923693548649,
+              "truth_absmax": 0.6945078372955322,
+              "device_absmax": 0.61181640625,
+              "device_sha256": "f7a939f8aec0cf433a9e2fdb887c6da46d363985acf5bfe83cc6e09245ab136e",
+              "truth_sha256": "8337a965febbe1cda0adb42517f4a88c5bc51b61cf9f0ead270e739df4072f52"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 10,
+              "cosine": 0.9457764771089369,
+              "lsq_gain": 1.118588008183947,
+              "norm_ratio": 1.182719210360637,
+              "relative_l2": 0.4020556108154625,
+              "max_abs_err": 0.1856846809387207,
+              "rmse": 0.11953151500335092,
+              "truth_absmax": 0.483244389295578,
+              "device_absmax": 0.6025390625,
+              "device_sha256": "866a2c054280732bd390af8d479354501bbca2bbdb73433fa1ca1c4d3218d67d",
+              "truth_sha256": "2bbe5958a1a7e3728cf03742af7d23a5ea28f28151ca002928d73b2f35b02945"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 10,
+              "cosine": 0.98381261114421,
+              "lsq_gain": 1.0579419413091433,
+              "norm_ratio": 1.0753490342827767,
+              "relative_l2": 0.2012254032536998,
+              "max_abs_err": 0.171568363904953,
+              "rmse": 0.07528533427690759,
+              "truth_absmax": 0.449525386095047,
+              "device_absmax": 0.62109375,
+              "device_sha256": "7970d8bb8901fc44c3362d7ad5b85e7263be240642be8b11bae65267c20c36ed",
+              "truth_sha256": "3e38ee1bf1aa791625177ef575354eee9fbc99a30ed7fffb58b4e821131862e9"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 10,
+              "cosine": 0.9413483213415414,
+              "lsq_gain": 0.8759893284535962,
+              "norm_ratio": 0.930568747607899,
+              "relative_l2": 0.3376085560487783,
+              "max_abs_err": 0.34638264775276184,
+              "rmse": 0.14843827784800367,
+              "truth_absmax": 0.6212684512138367,
+              "device_absmax": 0.5791015625,
+              "device_sha256": "371e43cf6e9151f085bcea1f0fa2283cadda6f1f70a97c65c67b41681f6a3a8d",
+              "truth_sha256": "58350efeb48ba1ab31fca37eb0344859f316f6e4d635dba1f5d235bb3e6b010b"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "z_cur",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 0.28216068858611004,
+              "delta_l2_ref": 0.2900727537521538,
+              "delta_direction_cosine": 0.9478963645082935,
+              "base_sha256": "f7a939f8aec0cf433a9e2fdb887c6da46d363985acf5bfe83cc6e09245ab136e",
+              "pert_sha256": "9c0ab0fcb6813fee69beeb32a3cfe0234869997ddbd248297f57c28247e7b9f2"
+            },
+            {
+              "input": "z_goal",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 0.22325912638268722,
+              "delta_l2_ref": 0.2862640877358002,
+              "delta_direction_cosine": 0.974920622602608,
+              "base_sha256": "f7a939f8aec0cf433a9e2fdb887c6da46d363985acf5bfe83cc6e09245ab136e",
+              "pert_sha256": "6f7291e2e6f411a925db63b49cabead4cc94a93efe7b1fb52191fc68a333c711"
+            },
+            {
+              "input": "prev_action",
+              "moved": true,
+              "pass": false,
+              "delta_l2_device": 0.08613909570868084,
+              "delta_l2_ref": 0.013531984242073804,
+              "delta_direction_cosine": 0.2373853710815673,
+              "base_sha256": "f7a939f8aec0cf433a9e2fdb887c6da46d363985acf5bfe83cc6e09245ab136e",
+              "pert_sha256": "279447109dd973908c2e76ac8b4e1ab635ee91ddd29e70f85e58e08b3ec65c06"
+            }
+          ]
+        }
+      },
+      "cm0": {
+        "name": "sadl_actor",
+        "onnx": "artifacts/onnx/sadl_actor.onnx",
+        "om": "artifacts/om/sadl_actor_cm0.om",
+        "compile_mode": 0,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 0.85,
+        "ok": true,
+        "om_bytes": 2731917,
+        "warn_count": 0,
+        "sample_warns": [],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/sadl_actor_cm0.atc.log",
+        "model_desc": {
+          "inputs": [
+            {
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "size": 48,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                10
+              ]
+            },
+            {
+              "size": 64,
+              "stride": 64,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                16
+              ]
+            },
+            {
+              "size": 9216,
+              "stride": 9216,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                2304
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "size": 48,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                10
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 4,
+            "passed": 2,
+            "all_pass": false,
+            "cosine_min": 0.9984392870489696,
+            "cosine_mean": 0.9988628124013854,
+            "lsq_gain_min": 0.9662942599383435,
+            "lsq_gain_max": 1.0147096458346023,
+            "norm_ratio_min": 0.9673271991360877,
+            "norm_ratio_max": 1.0157994980259928,
+            "relative_l2_max": 0.05939607288350509,
+            "relative_l2_mean": 0.053175717112587735,
+            "max_abs_err_worst": 0.0504186749458313,
+            "rmse_max": 0.02811461940978439,
+            "rmse_mean": 0.021346212851236602,
+            "liveness_all_pass": false
+          },
+          "per_sample": [
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 10,
+              "cosine": 0.9984392870489696,
+              "lsq_gain": 0.9919540610282285,
+              "norm_ratio": 0.99350463658145,
+              "relative_l2": 0.056065505013174435,
+              "max_abs_err": 0.0504186749458313,
+              "rmse": 0.02811461940978439,
+              "truth_absmax": 0.6945078372955322,
+              "device_absmax": 0.68603515625,
+              "device_sha256": "50636e70bc4f24c8b00d1236d9c907b360e7127b7c4ac2e1eb867a361749bb18",
+              "truth_sha256": "8337a965febbe1cda0adb42517f4a88c5bc51b61cf9f0ead270e739df4072f52"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 10,
+              "cosine": 0.9987216620286319,
+              "lsq_gain": 0.9662942599383435,
+              "norm_ratio": 0.9675310916713061,
+              "relative_l2": 0.05939607288350509,
+              "max_abs_err": 0.0395665168762207,
+              "rmse": 0.017658508887899767,
+              "truth_absmax": 0.483244389295578,
+              "device_absmax": 0.48388671875,
+              "device_sha256": "3b6f522f8abfe9eb7eaa0b1ff428d8e7a881f98fedd4eec2f77bea2968404f17",
+              "truth_sha256": "2bbe5958a1a7e3728cf03742af7d23a5ea28f28151ca002928d73b2f35b02945"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 10,
+              "cosine": 0.9993632014237456,
+              "lsq_gain": 0.9667112065529055,
+              "norm_ratio": 0.9673271991360877,
+              "relative_l2": 0.047953071670716274,
+              "max_abs_err": 0.036210596561431885,
+              "rmse": 0.01794089102051783,
+              "truth_absmax": 0.449525386095047,
+              "device_absmax": 0.42236328125,
+              "device_sha256": "e61d14e57871da6bd76891461f956d1f6e21f0d06091570237cd79e8cd6ef81e",
+              "truth_sha256": "3e38ee1bf1aa791625177ef575354eee9fbc99a30ed7fffb58b4e821131862e9"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 10,
+              "cosine": 0.998927099104195,
+              "lsq_gain": 1.0147096458346023,
+              "norm_ratio": 1.0157994980259928,
+              "relative_l2": 0.049288218882955155,
+              "max_abs_err": 0.04241129755973816,
+              "rmse": 0.02167083208674442,
+              "truth_absmax": 0.6212684512138367,
+              "device_absmax": 0.64208984375,
+              "device_sha256": "1db2593ab8a9cd1e4d2ab461a1cfe53c7e705da34783a7c561a4579a32ca6b17",
+              "truth_sha256": "58350efeb48ba1ab31fca37eb0344859f316f6e4d635dba1f5d235bb3e6b010b"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "z_cur",
+              "moved": true,
+              "pass": false,
+              "delta_l2_device": 0.2455006066526543,
+              "delta_l2_ref": 0.2900727537521538,
+              "delta_direction_cosine": 0.6979061365369335,
+              "base_sha256": "50636e70bc4f24c8b00d1236d9c907b360e7127b7c4ac2e1eb867a361749bb18",
+              "pert_sha256": "fed8c7d5bb524eafa17d9b3aa5340925d1c03d274c87c0980da0d837ffaae2b2"
+            },
+            {
+              "input": "z_goal",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 0.25977801530013345,
+              "delta_l2_ref": 0.2862640877358002,
+              "delta_direction_cosine": 0.9759948402811768,
+              "base_sha256": "50636e70bc4f24c8b00d1236d9c907b360e7127b7c4ac2e1eb867a361749bb18",
+              "pert_sha256": "b68c50138fcec66fd7a642e5e60a919466757f90cbf87ed627f768ec43ce12f1"
+            },
+            {
+              "input": "prev_action",
+              "moved": true,
+              "pass": false,
+              "delta_l2_device": 0.07985899180673205,
+              "delta_l2_ref": 0.013531984242073804,
+              "delta_direction_cosine": -0.501349759201178,
+              "base_sha256": "50636e70bc4f24c8b00d1236d9c907b360e7127b7c4ac2e1eb867a361749bb18",
+              "pert_sha256": "de4edb0afd59514865f64d32cf77111d50f65ed1db5e8f1b13100895de2e1c21"
+            }
+          ]
+        }
+      }
+    },
+    "sadl_predictor": {
+      "cm1": {
+        "name": "sadl_predictor",
+        "onnx": "artifacts/onnx/sadl_predictor.onnx",
+        "om": "artifacts/om/sadl_predictor_cm1.om",
+        "compile_mode": 1,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 0.98,
+        "ok": true,
+        "om_bytes": 2890309,
+        "warn_count": 0,
+        "sample_warns": [],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/sadl_predictor_cm1.atc.log",
+        "model_desc": {
+          "inputs": [
+            {
+              "size": 2304,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                192
+              ]
+            },
+            {
+              "size": 144,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                10
+              ]
+            },
+            {
+              "size": 64,
+              "stride": 64,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                16
+              ]
+            },
+            {
+              "size": 59392,
+              "stride": 59392,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                14848
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "size": 2304,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                192
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 4,
+            "passed": 2,
+            "all_pass": false,
+            "cosine_min": 0.9885559711899928,
+            "cosine_mean": 0.9963446521463677,
+            "lsq_gain_min": 0.9834462988556408,
+            "lsq_gain_max": 1.0080804781246118,
+            "norm_ratio_min": 0.9948311754890306,
+            "norm_ratio_max": 1.0088521285273564,
+            "relative_l2_max": 0.1509849992999468,
+            "relative_l2_mean": 0.070796573530427,
+            "max_abs_err_worst": 0.5895646810531616,
+            "rmse_max": 0.11630225539139107,
+            "rmse_mean": 0.05467098926331852,
+            "liveness_all_pass": true
+          },
+          "per_sample": [
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 576,
+              "cosine": 0.9979372513092866,
+              "lsq_gain": 1.0066433607142011,
+              "norm_ratio": 1.008724105041166,
+              "relative_l2": 0.06509684065067305,
+              "max_abs_err": 0.19777822494506836,
+              "rmse": 0.04487713722053147,
+              "truth_absmax": 2.58359956741333,
+              "device_absmax": 2.556640625,
+              "device_sha256": "71359ed7623d0ff3762cdcba32d9769f64fae5fbef95c99d9e8e876ab8ae6fe4",
+              "truth_sha256": "1cad040df3f4df8881751aaf5d62925ab075aca2028428556590338d6c1e12b1"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 576,
+              "cosine": 0.9996502656764951,
+              "lsq_gain": 1.0038542265961752,
+              "norm_ratio": 1.004205431703492,
+              "relative_l2": 0.026834602110837134,
+              "max_abs_err": 0.1376359462738037,
+              "rmse": 0.029521764143609304,
+              "truth_absmax": 3.5540237426757812,
+              "device_absmax": 3.560546875,
+              "device_sha256": "14b4fa36c6b96383fad583e0bf36a3f0cdffbefddf8251042a30ed1c8cad6c04",
+              "truth_sha256": "253d9662d0fe8ac07cebd8583859a1cd2aa85fc2ead23f339161ac2a4d60330a"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 576,
+              "cosine": 0.9885559711899928,
+              "lsq_gain": 0.9834462988556408,
+              "norm_ratio": 0.9948311754890306,
+              "relative_l2": 0.1509849992999468,
+              "max_abs_err": 0.5895646810531616,
+              "rmse": 0.11630225539139107,
+              "truth_absmax": 2.6525990962982178,
+              "device_absmax": 2.646484375,
+              "device_sha256": "7d2b992759098534e8d0fcd9d6128f77dc6ddd638b944998334435c7624cd0c1",
+              "truth_sha256": "9134997447731cd9f5d2be0735b4c83b64964fc209c96f8c30706a09601cc863"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 576,
+              "cosine": 0.9992351204096966,
+              "lsq_gain": 1.0080804781246118,
+              "norm_ratio": 1.0088521285273564,
+              "relative_l2": 0.040269852060251035,
+              "max_abs_err": 0.1130124032497406,
+              "rmse": 0.02798280029774224,
+              "truth_absmax": 2.7694427967071533,
+              "device_absmax": 2.716796875,
+              "device_sha256": "76dae5cbbf3ff8df5020f6ece94147d6422cb78c1122edc2df8ee33dc44ef70e",
+              "truth_sha256": "20825ab2bce82e2a648b28d0f86dec67a7c0339c81cc3dd4083de4a21b1300d8"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "emb_ctx",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 1.4738481247312962,
+              "delta_l2_ref": 1.4690648165126872,
+              "delta_direction_cosine": 0.9797497942899098,
+              "base_sha256": "71359ed7623d0ff3762cdcba32d9769f64fae5fbef95c99d9e8e876ab8ae6fe4",
+              "pert_sha256": "a2b3496c7b97d60229f61bcf832af1586dd86594a13c9d97ac0f92f050ae5d02"
+            },
+            {
+              "input": "act_ctx",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 3.9320810653840477,
+              "delta_l2_ref": 3.981919149080607,
+              "delta_direction_cosine": 0.9967061988137729,
+              "base_sha256": "71359ed7623d0ff3762cdcba32d9769f64fae5fbef95c99d9e8e876ab8ae6fe4",
+              "pert_sha256": "a2765550130e4cdfe97acfa0b847753fdf0cdcc94006a423c585303d43d88db0"
+            }
+          ]
+        }
+      },
+      "cm0": {
+        "name": "sadl_predictor",
+        "onnx": "artifacts/onnx/sadl_predictor.onnx",
+        "om": "artifacts/om/sadl_predictor_cm0.om",
+        "compile_mode": 0,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 0.97,
+        "ok": true,
+        "om_bytes": 2897077,
+        "warn_count": 0,
+        "sample_warns": [],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/sadl_predictor_cm0.atc.log",
+        "model_desc": {
+          "inputs": [
+            {
+              "size": 2304,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                192
+              ]
+            },
+            {
+              "size": 144,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                10
+              ]
+            },
+            {
+              "size": 64,
+              "stride": 64,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                16
+              ]
+            },
+            {
+              "size": 36608,
+              "stride": 36608,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                9152
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "size": 2304,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                192
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 4,
+            "passed": 1,
+            "all_pass": false,
+            "cosine_min": 0.9904602282110248,
+            "cosine_mean": 0.9953704543168149,
+            "lsq_gain_min": 0.9642563658143949,
+            "lsq_gain_max": 0.9931742954190346,
+            "norm_ratio_min": 0.9735437510257635,
+            "norm_ratio_max": 0.9997128242408443,
+            "relative_l2_max": 0.13883336606350968,
+            "relative_l2_mean": 0.08646419147856856,
+            "max_abs_err_worst": 0.4630731828510761,
+            "rmse_max": 0.09571039020241583,
+            "rmse_mean": 0.06474707462901878,
+            "liveness_all_pass": false
+          },
+          "per_sample": [
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 576,
+              "cosine": 0.9904602282110248,
+              "lsq_gain": 0.9642563658143949,
+              "norm_ratio": 0.9735437510257635,
+              "relative_l2": 0.13883336606350968,
+              "max_abs_err": 0.4247705638408661,
+              "rmse": 0.09571039020241583,
+              "truth_absmax": 2.58359956741333,
+              "device_absmax": 2.38671875,
+              "device_sha256": "7f411e311ed724ac6440218cc55019825f3c119cfa2a604e7d04fb02a377f7fb",
+              "truth_sha256": "1cad040df3f4df8881751aaf5d62925ab075aca2028428556590338d6c1e12b1"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 576,
+              "cosine": 0.9997044736134721,
+              "lsq_gain": 0.9885057875007144,
+              "norm_ratio": 0.9887980034016656,
+              "relative_l2": 0.026644258850491303,
+              "max_abs_err": 0.09933626651763916,
+              "rmse": 0.029312360299458922,
+              "truth_absmax": 3.5540237426757812,
+              "device_absmax": 3.50390625,
+              "device_sha256": "89a81dcd1fdca3663e763d57f0bf09a03cd3255f534d3f2fc48e64650bef6490",
+              "truth_sha256": "253d9662d0fe8ac07cebd8583859a1cd2aa85fc2ead23f339161ac2a4d60330a"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 576,
+              "cosine": 0.9934595929318253,
+              "lsq_gain": 0.9931742954190346,
+              "norm_ratio": 0.9997128242408443,
+              "relative_l2": 0.11435532394049881,
+              "max_abs_err": 0.4630731828510761,
+              "rmse": 0.08808677783858383,
+              "truth_absmax": 2.6525990962982178,
+              "device_absmax": 2.60546875,
+              "device_sha256": "3a8526ec9d59659f5666c91c8d967b201da791d3705064557feb2c93fa1e5eef",
+              "truth_sha256": "9134997447731cd9f5d2be0735b4c83b64964fc209c96f8c30706a09601cc863"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 576,
+              "cosine": 0.9978575225109373,
+              "lsq_gain": 0.9868628612610681,
+              "norm_ratio": 0.9889817323597431,
+              "relative_l2": 0.06602381705977445,
+              "max_abs_err": 0.20304524898529053,
+              "rmse": 0.045878770175616534,
+              "truth_absmax": 2.7694427967071533,
+              "device_absmax": 2.697265625,
+              "device_sha256": "4524a3186b0211de4320069514b8784dcd06480be8de06a9f5983b1de867f06d",
+              "truth_sha256": "20825ab2bce82e2a648b28d0f86dec67a7c0339c81cc3dd4083de4a21b1300d8"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "emb_ctx",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 1.9074306427681658,
+              "delta_l2_ref": 1.4690648165126872,
+              "delta_direction_cosine": 0.933961230845308,
+              "base_sha256": "7f411e311ed724ac6440218cc55019825f3c119cfa2a604e7d04fb02a377f7fb",
+              "pert_sha256": "c94be93a7d4da96ecf118fdd3c74a03e516320babd5a5624374c1d5fe2ce850b"
+            },
+            {
+              "input": "act_ctx",
+              "moved": true,
+              "pass": false,
+              "delta_l2_device": 5.018929738618343,
+              "delta_l2_ref": 3.981919149080607,
+              "delta_direction_cosine": 0.09608909239606923,
+              "base_sha256": "7f411e311ed724ac6440218cc55019825f3c119cfa2a604e7d04fb02a377f7fb",
+              "pert_sha256": "2db45fa8dfd77df118f2c790521bd95c7a34a9b2d75cec24d6fe450b602166bd"
+            }
+          ]
+        }
+      }
+    },
+    "intact_jepa_actor": {
+      "cm1": {
+        "name": "intact_jepa_actor",
+        "onnx": "artifacts/onnx/intact_jepa_actor.onnx",
+        "om": "artifacts/om/intact_jepa_actor_cm1.om",
+        "compile_mode": 1,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 0.62,
+        "ok": true,
+        "om_bytes": 3165429,
+        "warn_count": 0,
+        "sample_warns": [],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/intact_jepa_actor_cm1.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/intact_jepa_actor_cm1.om",
+          "bytes": 3165429,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "prev_action",
+              "size": 48,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                10
+              ]
+            },
+            {
+              "index": 1,
+              "name": "z_goal",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "index": 2,
+              "name": "z_cur",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "index": 3,
+              "name": "task_buf",
+              "size": 64,
+              "stride": 64,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                16
+              ]
+            },
+            {
+              "index": 4,
+              "name": "work_buf",
+              "size": 1851392,
+              "stride": 1851392,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                462848
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 48,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                10
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 4,
+            "passed": 3,
+            "all_pass": false,
+            "cosine_min": 0.9984551019605873,
+            "cosine_mean": 0.999547079239377,
+            "lsq_gain_min": 0.9758638755959843,
+            "lsq_gain_max": 1.003258820605887,
+            "norm_ratio_min": 0.9773738184919459,
+            "norm_ratio_max": 1.003297360487315,
+            "relative_l2_max": 0.059429200579839185,
+            "relative_l2_mean": 0.025448673842601542,
+            "max_abs_err_worst": 0.011757776141166687,
+            "rmse_max": 0.008549226005632323,
+            "rmse_mean": 0.005417027427329097,
+            "liveness_all_pass": true
+          },
+          "per_sample": [
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 10,
+              "cosine": 0.9999615867808032,
+              "lsq_gain": 1.003258820605887,
+              "norm_ratio": 1.003297360487315,
+              "relative_l2": 0.009378291370987096,
+              "max_abs_err": 0.004906564950942993,
+              "rmse": 0.0031236212446703274,
+              "truth_absmax": 0.452124685049057,
+              "device_absmax": 0.45703125,
+              "device_sha256": "cfa3d79b7ca37a177f116e42abde9ca4f918ae97542043fd2a3736a6a4b9edea",
+              "truth_sha256": "006d79dae6d0efeaaa8eae55e4c9329bb47c2e0c0473b045b379252923c0508c"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 10,
+              "cosine": 0.9999814934198964,
+              "lsq_gain": 0.9891205137767826,
+              "norm_ratio": 0.9891388193535765,
+              "relative_l2": 0.012432875718117568,
+              "max_abs_err": 0.009171485900878906,
+              "rmse": 0.005697018896311269,
+              "truth_absmax": 0.6067905426025391,
+              "device_absmax": 0.6025390625,
+              "device_sha256": "8d1539500242cfe54896dda8a1032c3a332f996a757efad6ee8b3e9537c65dc2",
+              "truth_sha256": "52f0c9828a79fbd1d7f03ef7768818de42d9120343225e2825f557e1acf7ff25"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 10,
+              "cosine": 0.9997901347962211,
+              "lsq_gain": 1.001251495999293,
+              "norm_ratio": 1.0014616679563155,
+              "relative_l2": 0.020554327701462316,
+              "max_abs_err": 0.008696138858795166,
+              "rmse": 0.004298243562702469,
+              "truth_absmax": 0.28954869508743286,
+              "device_absmax": 0.2880859375,
+              "device_sha256": "7d6065bb01f807d9861bdc76e465735d9a1a65175ebc1ac241564b297bbccf37",
+              "truth_sha256": "de85aab9441a7de3a99b43df33d757cd8c47d566052da4bf7ac92f8719af7936"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 10,
+              "cosine": 0.9984551019605873,
+              "lsq_gain": 0.9758638755959843,
+              "norm_ratio": 0.9773738184919459,
+              "relative_l2": 0.059429200579839185,
+              "max_abs_err": 0.011757776141166687,
+              "rmse": 0.008549226005632323,
+              "truth_absmax": 0.24514833092689514,
+              "device_absmax": 0.2354736328125,
+              "device_sha256": "5c02cac27f7d57652703e4db936e3303ae87eb8c50c5194140b339c5a9dc3ea0",
+              "truth_sha256": "6c8e480ad3a70e5b3d9b31cd96c13ecaad1247342aecdc123917c92ad127f9be"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "z_cur",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 0.02664210788034121,
+              "delta_l2_ref": 0.027146137726514277,
+              "delta_direction_cosine": 0.9814126882522536,
+              "base_sha256": "cfa3d79b7ca37a177f116e42abde9ca4f918ae97542043fd2a3736a6a4b9edea",
+              "pert_sha256": "ee695221155628474a3525e4db7bf02f09ff2843c7e4379836362c2579c7454f"
+            },
+            {
+              "input": "z_goal",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 0.10812529095296357,
+              "delta_l2_ref": 0.10752769972417285,
+              "delta_direction_cosine": 0.9993418792464439,
+              "base_sha256": "cfa3d79b7ca37a177f116e42abde9ca4f918ae97542043fd2a3736a6a4b9edea",
+              "pert_sha256": "6b5e3b25a9e71d8e73c916ded90fbfb033ab0c551ef93b20db000313bd85dbdb"
+            },
+            {
+              "input": "prev_action",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 0.008451991881403203,
+              "delta_l2_ref": 0.010842037486579905,
+              "delta_direction_cosine": 0.9591086406407142,
+              "base_sha256": "cfa3d79b7ca37a177f116e42abde9ca4f918ae97542043fd2a3736a6a4b9edea",
+              "pert_sha256": "87b6dc251d23620615ff8a2b63f648d7ae5a72ee05196e3e83b92b32361d3784"
+            }
+          ]
+        }
+      },
+      "cm0": {
+        "name": "intact_jepa_actor",
+        "onnx": "artifacts/onnx/intact_jepa_actor.onnx",
+        "om": "artifacts/om/intact_jepa_actor_cm0.om",
+        "compile_mode": 0,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 0.61,
+        "ok": true,
+        "om_bytes": 3165381,
+        "warn_count": 0,
+        "sample_warns": [],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/intact_jepa_actor_cm0.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/intact_jepa_actor_cm0.om",
+          "bytes": 3165381,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "prev_action",
+              "size": 48,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                10
+              ]
+            },
+            {
+              "index": 1,
+              "name": "z_goal",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "index": 2,
+              "name": "z_cur",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "index": 3,
+              "name": "task_buf",
+              "size": 64,
+              "stride": 64,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                16
+              ]
+            },
+            {
+              "index": 4,
+              "name": "work_buf",
+              "size": 1122304,
+              "stride": 1122304,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                280576
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 48,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                10
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 4,
+            "passed": 2,
+            "all_pass": false,
+            "cosine_min": 0.9949386415732685,
+            "cosine_mean": 0.998325554892961,
+            "lsq_gain_min": 0.9568115259585019,
+            "lsq_gain_max": 1.040044280053316,
+            "norm_ratio_min": 0.9616789277030419,
+            "norm_ratio_max": 1.0401560531448062,
+            "relative_l2_max": 0.10584568045540926,
+            "relative_l2_mean": 0.056136070206802564,
+            "max_abs_err_worst": 0.02896180748939514,
+            "rmse_max": 0.019634456573058796,
+            "rmse_mean": 0.01333106884764177,
+            "liveness_all_pass": false
+          },
+          "per_sample": [
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 10,
+              "cosine": 0.9999000825759841,
+              "lsq_gain": 0.9842831901787845,
+              "norm_ratio": 0.9843815470472144,
+              "relative_l2": 0.020991660475004573,
+              "max_abs_err": 0.012007206678390503,
+              "rmse": 0.00699167833742931,
+              "truth_absmax": 0.452124685049057,
+              "device_absmax": 0.448974609375,
+              "device_sha256": "b2158368c95f8884eba9c6f0e97fc3ba9f571ff0ef6e8715a321e0e998e2e10d",
+              "truth_sha256": "006d79dae6d0efeaaa8eae55e4c9329bb47c2e0c0473b045b379252923c0508c"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 10,
+              "cosine": 0.9998925419977588,
+              "lsq_gain": 1.040044280053316,
+              "norm_ratio": 1.0401560531448062,
+              "relative_l2": 0.04284920987776183,
+              "max_abs_err": 0.025281250476837158,
+              "rmse": 0.019634456573058796,
+              "truth_absmax": 0.6067905426025391,
+              "device_absmax": 0.6318359375,
+              "device_sha256": "457385b94f4df63532b2b6f698e62a53016d9e6e805475bbef8eb90e2f0aa589",
+              "truth_sha256": "52f0c9828a79fbd1d7f03ef7768818de42d9120343225e2825f557e1acf7ff25"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 10,
+              "cosine": 0.9985709534248327,
+              "lsq_gain": 1.0095084820971656,
+              "norm_ratio": 1.0109531812785262,
+              "relative_l2": 0.0548577300190346,
+              "max_abs_err": 0.019072115421295166,
+              "rmse": 0.011471641804271236,
+              "truth_absmax": 0.28954869508743286,
+              "device_absmax": 0.293701171875,
+              "device_sha256": "bba570fc0a22c3500675db49359f247bd8e12aca639de4ca166cb381826b9c3c",
+              "truth_sha256": "de85aab9441a7de3a99b43df33d757cd8c47d566052da4bf7ac92f8719af7936"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 10,
+              "cosine": 0.9949386415732685,
+              "lsq_gain": 0.9568115259585019,
+              "norm_ratio": 0.9616789277030419,
+              "relative_l2": 0.10584568045540926,
+              "max_abs_err": 0.02896180748939514,
+              "rmse": 0.015226498675807738,
+              "truth_absmax": 0.24514833092689514,
+              "device_absmax": 0.2327880859375,
+              "device_sha256": "15a3b7eddc19c72ca26f583002d3dbdff2fde096ce90401536271ac435ab5c29",
+              "truth_sha256": "6c8e480ad3a70e5b3d9b31cd96c13ecaad1247342aecdc123917c92ad127f9be"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "z_cur",
+              "moved": true,
+              "pass": false,
+              "delta_l2_device": 0.030892955038039998,
+              "delta_l2_ref": 0.027146137726514277,
+              "delta_direction_cosine": 0.5554003705675263,
+              "base_sha256": "b2158368c95f8884eba9c6f0e97fc3ba9f571ff0ef6e8715a321e0e998e2e10d",
+              "pert_sha256": "ddcba838a3f196e3dc2196cb407c801cc79f2215d5d908b46845d4a16c4eb242"
+            },
+            {
+              "input": "z_goal",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 0.11805859106811242,
+              "delta_l2_ref": 0.10752769972417285,
+              "delta_direction_cosine": 0.9876430050514933,
+              "base_sha256": "b2158368c95f8884eba9c6f0e97fc3ba9f571ff0ef6e8715a321e0e998e2e10d",
+              "pert_sha256": "c89a88613b65b955768cc8c6b3f9f2be1da0d6953b56424a8b3e07b8d93a38cf"
+            },
+            {
+              "input": "prev_action",
+              "moved": true,
+              "pass": false,
+              "delta_l2_device": 0.014626550217329812,
+              "delta_l2_ref": 0.010842037486579905,
+              "delta_direction_cosine": 0.3579977496643958,
+              "base_sha256": "b2158368c95f8884eba9c6f0e97fc3ba9f571ff0ef6e8715a321e0e998e2e10d",
+              "pert_sha256": "b1086c5da56640abbd71aaee2edc427b21d09939d486b7b1d333484d6de4157f"
+            }
+          ]
+        }
+      }
+    },
+    "intact_jepa_predictor": {
+      "cm1": {
+        "name": "intact_jepa_predictor",
+        "onnx": "artifacts/onnx/intact_jepa_predictor.onnx",
+        "om": "artifacts/om/intact_jepa_predictor_cm1.om",
+        "compile_mode": 1,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 1.62,
+        "ok": true,
+        "om_bytes": 12507068,
+        "warn_count": 0,
+        "sample_warns": [],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/intact_jepa_predictor_cm1.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/intact_jepa_predictor_cm1.om",
+          "bytes": 12507068,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "emb_ctx",
+              "size": 2304,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                192
+              ]
+            },
+            {
+              "index": 1,
+              "name": "act_ctx",
+              "size": 144,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                10
+              ]
+            },
+            {
+              "index": 2,
+              "name": "task_buf",
+              "size": 64,
+              "stride": 64,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                16
+              ]
+            },
+            {
+              "index": 3,
+              "name": "work_buf",
+              "size": 98304,
+              "stride": 98304,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                24576
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 2304,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                192
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 4,
+            "passed": 4,
+            "all_pass": true,
+            "cosine_min": 0.999376708749635,
+            "cosine_mean": 0.9996840143884534,
+            "lsq_gain_min": 0.9838220393169917,
+            "lsq_gain_max": 0.9923478351690778,
+            "norm_ratio_min": 0.9840829008906178,
+            "norm_ratio_max": 0.9924383881435072,
+            "relative_l2_max": 0.03680598387939092,
+            "relative_l2_mean": 0.02711223492859506,
+            "max_abs_err_worst": 0.13135036826133728,
+            "rmse_max": 0.02670559691658181,
+            "rmse_mean": 0.02089581550563587,
+            "liveness_all_pass": true
+          },
+          "per_sample": [
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 576,
+              "cosine": 0.999376708749635,
+              "lsq_gain": 0.9883446155601785,
+              "norm_ratio": 0.9889610263148324,
+              "relative_l2": 0.03680598387939092,
+              "max_abs_err": 0.13135036826133728,
+              "rmse": 0.02670559691658181,
+              "truth_absmax": 2.4901065826416016,
+              "device_absmax": 2.474609375,
+              "device_sha256": "1f9314e28537c25cf7ad5e6390d6abd548e6b10a6390fecec1c7d33880af6ca2",
+              "truth_sha256": "b6b19d10bfe7a76717fda875312c4331e6f4ff598b2e5f38616e1af28aea924b"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 576,
+              "cosine": 0.9999087570820404,
+              "lsq_gain": 0.9923478351690778,
+              "norm_ratio": 0.9924383881435072,
+              "relative_l2": 0.015436447866227545,
+              "max_abs_err": 0.053428053855895996,
+              "rmse": 0.017598663149187167,
+              "truth_absmax": 3.4510979652404785,
+              "device_absmax": 3.421875,
+              "device_sha256": "bb81d8344cfaa2e9393f517050e8294a391c689664c66175a98b035fad7e7835",
+              "truth_sha256": "3aa480ec8098942c7a6e5d6541c0934cce7f04e4525cae87abffe705db6c43c4"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 576,
+              "cosine": 0.9997349191075368,
+              "lsq_gain": 0.9838220393169917,
+              "norm_ratio": 0.9840829008906178,
+              "relative_l2": 0.027840208176492118,
+              "max_abs_err": 0.08092104643583298,
+              "rmse": 0.02213586587885342,
+              "truth_absmax": 2.638730764389038,
+              "device_absmax": 2.578125,
+              "device_sha256": "e99b610dee3e660658f41857ce99dee9fd3a094a76d2fe3c32381c6d3191a296",
+              "truth_sha256": "7caf1b2c39db9315f05d26474091681fa13cd3f82805f2e4a5111154e68aaf9d"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 576,
+              "cosine": 0.9997156726146016,
+              "lsq_gain": 0.9840711262630971,
+              "norm_ratio": 0.9843510042104386,
+              "relative_l2": 0.028366299792269657,
+              "max_abs_err": 0.05265021324157715,
+              "rmse": 0.017143136077921083,
+              "truth_absmax": 1.940012812614441,
+              "device_absmax": 1.8916015625,
+              "device_sha256": "9ad5610ec0b7ca02aa6b240928d090eb02c873e78b157727d23cd2d58379d0a6",
+              "truth_sha256": "f346ee0c93ebf10c00350b1c5176526e403d6443f59590c99663d25a779d3c27"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "emb_ctx",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 2.4244920140451476,
+              "delta_l2_ref": 2.448379745237775,
+              "delta_direction_cosine": 0.9949381271651198,
+              "base_sha256": "1f9314e28537c25cf7ad5e6390d6abd548e6b10a6390fecec1c7d33880af6ca2",
+              "pert_sha256": "3d3f4010ee87d872e59facd7718b7b7aa9ad1b85dd4f7bf00195c44d32aef366"
+            },
+            {
+              "input": "act_ctx",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 6.422347794763671,
+              "delta_l2_ref": 6.809652122821643,
+              "delta_direction_cosine": 0.9969226477527817,
+              "base_sha256": "1f9314e28537c25cf7ad5e6390d6abd548e6b10a6390fecec1c7d33880af6ca2",
+              "pert_sha256": "e867683f1a5e5ba4836c12dc66be78aef30a8516156aada3222866b4f384aaaa"
+            }
+          ]
+        }
+      },
+      "cm0": {
+        "name": "intact_jepa_predictor",
+        "onnx": "artifacts/onnx/intact_jepa_predictor.onnx",
+        "om": "artifacts/om/intact_jepa_predictor_cm0.om",
+        "compile_mode": 0,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 1.63,
+        "ok": true,
+        "om_bytes": 12506108,
+        "warn_count": 0,
+        "sample_warns": [],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/intact_jepa_predictor_cm0.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/intact_jepa_predictor_cm0.om",
+          "bytes": 12506108,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "emb_ctx",
+              "size": 2304,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                192
+              ]
+            },
+            {
+              "index": 1,
+              "name": "act_ctx",
+              "size": 144,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                10
+              ]
+            },
+            {
+              "index": 2,
+              "name": "task_buf",
+              "size": 64,
+              "stride": 64,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                16
+              ]
+            },
+            {
+              "index": 3,
+              "name": "work_buf",
+              "size": 56064,
+              "stride": 56064,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                14016
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 2304,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                192
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 4,
+            "passed": 0,
+            "all_pass": false,
+            "cosine_min": 0.986703808983288,
+            "cosine_mean": 0.99289703905761,
+            "lsq_gain_min": 0.9771632644209427,
+            "lsq_gain_max": 1.0171822348037949,
+            "norm_ratio_min": 0.9903308931459622,
+            "norm_ratio_max": 1.0193059843949017,
+            "relative_l2_max": 0.16256921319055004,
+            "relative_l2_mean": 0.11372805561832054,
+            "max_abs_err_worst": 0.6401394307613373,
+            "rmse_max": 0.11795657718971235,
+            "rmse_mean": 0.08913997088856478,
+            "liveness_all_pass": true
+          },
+          "per_sample": [
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 576,
+              "cosine": 0.986703808983288,
+              "lsq_gain": 0.9771632644209427,
+              "norm_ratio": 0.9903308931459622,
+              "relative_l2": 0.16256921319055004,
+              "max_abs_err": 0.6401394307613373,
+              "rmse": 0.11795657718971235,
+              "truth_absmax": 2.4901065826416016,
+              "device_absmax": 2.4453125,
+              "device_sha256": "bd375d489b4d47233b2d907d032113a7a471964a8ac78a79a1c95b414344f831",
+              "truth_sha256": "b6b19d10bfe7a76717fda875312c4331e6f4ff598b2e5f38616e1af28aea924b"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 576,
+              "cosine": 0.9979164749117339,
+              "lsq_gain": 1.0171822348037949,
+              "norm_ratio": 1.0193059843949017,
+              "relative_l2": 0.06797220178624175,
+              "max_abs_err": 0.25647228956222534,
+              "rmse": 0.07749320913147269,
+              "truth_absmax": 3.4510979652404785,
+              "device_absmax": 3.55078125,
+              "device_sha256": "e060f5554f55eeca8ff24540b281d969740feaf7eac5a7a1806f2c2ce2074c06",
+              "truth_sha256": "3aa480ec8098942c7a6e5d6541c0934cce7f04e4525cae87abffe705db6c43c4"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 576,
+              "cosine": 0.9910168876892674,
+              "lsq_gain": 0.9832074315678767,
+              "norm_ratio": 0.9921197547504969,
+              "relative_l2": 0.13374133478634406,
+              "max_abs_err": 0.5687014237046242,
+              "rmse": 0.10633829425848668,
+              "truth_absmax": 2.638730764389038,
+              "device_absmax": 2.533203125,
+              "device_sha256": "a9698d63e7f7a06a416a9606a0426a5682a261351127b0d9a98f8552eb72c411",
+              "truth_sha256": "7caf1b2c39db9315f05d26474091681fa13cd3f82805f2e4a5111154e68aaf9d"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 576,
+              "cosine": 0.9959509846461503,
+              "lsq_gain": 1.003363792552739,
+              "norm_ratio": 1.0074429445031599,
+              "relative_l2": 0.09062947271014633,
+              "max_abs_err": 0.22562122344970703,
+              "rmse": 0.054771802974587405,
+              "truth_absmax": 1.940012812614441,
+              "device_absmax": 2.0078125,
+              "device_sha256": "f18cdfe8e8949a682d886e5d644865ab321450e78740bfd791778018e1d47c11",
+              "truth_sha256": "f346ee0c93ebf10c00350b1c5176526e403d6443f59590c99663d25a779d3c27"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "emb_ctx",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 2.2498511473770337,
+              "delta_l2_ref": 2.448379745237775,
+              "delta_direction_cosine": 0.932812977967308,
+              "base_sha256": "bd375d489b4d47233b2d907d032113a7a471964a8ac78a79a1c95b414344f831",
+              "pert_sha256": "db1cdda9eeef9209a4601b2e8a083989f3a414189fc13e24044d808d8ca9e69f"
+            },
+            {
+              "input": "act_ctx",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 5.552004249558524,
+              "delta_l2_ref": 6.809652122821643,
+              "delta_direction_cosine": 0.9721933206039954,
+              "base_sha256": "bd375d489b4d47233b2d907d032113a7a471964a8ac78a79a1c95b414344f831",
+              "pert_sha256": "3c87f713034ee814670a9a13c2c3addd1a57cd128a9d95ce0b92c4b73591fc08"
+            }
+          ]
+        }
+      }
+    },
+    "iz18m_actor": {
+      "cm1": {
+        "name": "iz18m_actor",
+        "onnx": "artifacts/onnx/iz18m_actor.onnx",
+        "om": "artifacts/om/iz18m_actor_cm1.om",
+        "compile_mode": 1,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 0.62,
+        "ok": true,
+        "om_bytes": 3350115,
+        "warn_count": 0,
+        "sample_warns": [],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/iz18m_actor_cm1.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/iz18m_actor_cm1.om",
+          "bytes": 3350115,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "prev_action",
+              "size": 288,
+              "stride": 288,
+              "dtype": 0,
+              "dims": [
+                1,
+                70
+              ]
+            },
+            {
+              "index": 1,
+              "name": "proprio",
+              "size": 64,
+              "stride": 64,
+              "dtype": 0,
+              "dims": [
+                1,
+                14
+              ]
+            },
+            {
+              "index": 2,
+              "name": "z_goal",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "index": 3,
+              "name": "z_cur",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "index": 4,
+              "name": "task_buf",
+              "size": 80,
+              "stride": 80,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                20
+              ]
+            },
+            {
+              "index": 5,
+              "name": "work_buf",
+              "size": 1880576,
+              "stride": 1880576,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                470144
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 288,
+              "stride": 288,
+              "dtype": 0,
+              "dims": [
+                1,
+                70
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 3,
+            "passed": 3,
+            "all_pass": true,
+            "cosine_min": 0.9997175068120167,
+            "cosine_mean": 0.9997669593262889,
+            "lsq_gain_min": 0.9974405616259103,
+            "lsq_gain_max": 0.998503116881597,
+            "norm_ratio_min": 0.9976820042896769,
+            "norm_ratio_max": 0.9987526637560534,
+            "relative_l2_max": 0.023851351727440177,
+            "relative_l2_mean": 0.021538383622580648,
+            "max_abs_err_worst": 0.02367261052131653,
+            "rmse_max": 0.007731421181750811,
+            "rmse_mean": 0.007323172702956477,
+            "liveness_all_pass": true
+          },
+          "per_sample": [
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 70,
+              "cosine": 0.9998332296989094,
+              "lsq_gain": 0.9975156205614288,
+              "norm_ratio": 0.9976820042896769,
+              "relative_l2": 0.018388598658108924,
+              "max_abs_err": 0.02367261052131653,
+              "rmse": 0.006995515162089115,
+              "truth_absmax": 0.9391498565673828,
+              "device_absmax": 0.9345703125,
+              "device_sha256": "c80b836a3c76cc78e7161bd278142037b348d471a756be74f7a1094ce86169cc",
+              "truth_sha256": "86ced46bff0da9d85345228531423f73ed0c014d7de2710dcf33fd92612a8a71"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 70,
+              "cosine": 0.9997175068120167,
+              "lsq_gain": 0.9974405616259103,
+              "norm_ratio": 0.9977224114106322,
+              "relative_l2": 0.023851351727440177,
+              "max_abs_err": 0.018273890018463135,
+              "rmse": 0.007731421181750811,
+              "truth_absmax": 0.9046529531478882,
+              "device_absmax": 0.89990234375,
+              "device_sha256": "a664bf840bf25cbb7cf3dc3ee8e7d471d1ce439e0b07a1ecdf80a78ce199fb8c",
+              "truth_sha256": "6f3d82a8733e21c99309f3ccaa219d77a2626f3157f4d9ceab1971dca9d33512"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 70,
+              "cosine": 0.9997501414679407,
+              "lsq_gain": 0.998503116881597,
+              "norm_ratio": 0.9987526637560534,
+              "relative_l2": 0.022375200482192843,
+              "max_abs_err": 0.02036908268928528,
+              "rmse": 0.007242581765029506,
+              "truth_absmax": 0.7905153632164001,
+              "device_absmax": 0.7861328125,
+              "device_sha256": "16250d898b6de4ad036f155cb626de1e58271543781973f59cf6d1e9bf840c1e",
+              "truth_sha256": "541c3292528e7dc72f612b4328cb82af16f628199d914319c290455a1a2cf20d"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "z_cur",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 2.1706857445498504,
+              "delta_l2_ref": 2.162201270919678,
+              "delta_direction_cosine": 0.9995785941689292,
+              "base_sha256": "c80b836a3c76cc78e7161bd278142037b348d471a756be74f7a1094ce86169cc",
+              "pert_sha256": "d2d2badfd2341386347b7fe96e5b4d8e08613b0211c5f78ee9208425e69c6c74"
+            },
+            {
+              "input": "z_goal",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 1.6766418404888332,
+              "delta_l2_ref": 1.6889102733431745,
+              "delta_direction_cosine": 0.9992997709243346,
+              "base_sha256": "c80b836a3c76cc78e7161bd278142037b348d471a756be74f7a1094ce86169cc",
+              "pert_sha256": "3b6da4612de002a033c2c3a6898d34216780311d9eaaf4bb0c73d7974bd415f4"
+            },
+            {
+              "input": "prev_action",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 0.29873341946833537,
+              "delta_l2_ref": 0.3013601019076073,
+              "delta_direction_cosine": 0.9958297411943978,
+              "base_sha256": "c80b836a3c76cc78e7161bd278142037b348d471a756be74f7a1094ce86169cc",
+              "pert_sha256": "8fa500e78ea9164f3a1dcd5eadb8311eae29ceef425b420b2b4344bdd81677a6"
+            },
+            {
+              "input": "proprio",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 0.09922555126992094,
+              "delta_l2_ref": 0.10173140834663727,
+              "delta_direction_cosine": 0.9770841584879955,
+              "base_sha256": "c80b836a3c76cc78e7161bd278142037b348d471a756be74f7a1094ce86169cc",
+              "pert_sha256": "afddc763a4ffac6869a42fca587000b1050fc39385d8755cfdce5b74500c2e16"
+            }
+          ]
+        }
+      },
+      "cm0": {
+        "name": "iz18m_actor",
+        "onnx": "artifacts/onnx/iz18m_actor.onnx",
+        "om": "artifacts/om/iz18m_actor_cm0.om",
+        "compile_mode": 0,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 0.64,
+        "ok": true,
+        "om_bytes": 3350064,
+        "warn_count": 0,
+        "sample_warns": [],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/iz18m_actor_cm0.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/iz18m_actor_cm0.om",
+          "bytes": 3350064,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "prev_action",
+              "size": 288,
+              "stride": 288,
+              "dtype": 0,
+              "dims": [
+                1,
+                70
+              ]
+            },
+            {
+              "index": 1,
+              "name": "proprio",
+              "size": 64,
+              "stride": 64,
+              "dtype": 0,
+              "dims": [
+                1,
+                14
+              ]
+            },
+            {
+              "index": 2,
+              "name": "z_goal",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "index": 3,
+              "name": "z_cur",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "index": 4,
+              "name": "task_buf",
+              "size": 80,
+              "stride": 80,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                20
+              ]
+            },
+            {
+              "index": 5,
+              "name": "work_buf",
+              "size": 1139200,
+              "stride": 1139200,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                284800
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 288,
+              "stride": 288,
+              "dtype": 0,
+              "dims": [
+                1,
+                70
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 3,
+            "passed": 3,
+            "all_pass": true,
+            "cosine_min": 0.9987832021353147,
+            "cosine_mean": 0.999161365423241,
+            "lsq_gain_min": 0.9906615478277353,
+            "lsq_gain_max": 1.0029186071800849,
+            "norm_ratio_min": 0.9915840331362226,
+            "norm_ratio_max": 1.0041404431271261,
+            "relative_l2_max": 0.04960660402981897,
+            "relative_l2_mean": 0.04021408550206265,
+            "max_abs_err_worst": 0.04103255271911621,
+            "rmse_max": 0.01607999217543842,
+            "rmse_mean": 0.013540134921560525,
+            "liveness_all_pass": false
+          },
+          "per_sample": [
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 70,
+              "cosine": 0.9996312089414846,
+              "lsq_gain": 1.001706704684437,
+              "norm_ratio": 1.0020762614496104,
+              "relative_l2": 0.027265809944935427,
+              "max_abs_err": 0.02806714177131653,
+              "rmse": 0.010372643963944744,
+              "truth_absmax": 0.9391498565673828,
+              "device_absmax": 0.93603515625,
+              "device_sha256": "dcf4291a2f002220929455f08f207d3d4b347c424e7e34d808cf1363fa84ca26",
+              "truth_sha256": "86ced46bff0da9d85345228531423f73ed0c014d7de2710dcf33fd92612a8a71"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 70,
+              "cosine": 0.9987832021353147,
+              "lsq_gain": 1.0029186071800849,
+              "norm_ratio": 1.0041404431271261,
+              "relative_l2": 0.04960660402981897,
+              "max_abs_err": 0.04103255271911621,
+              "rmse": 0.01607999217543842,
+              "truth_absmax": 0.9046529531478882,
+              "device_absmax": 0.8984375,
+              "device_sha256": "e2037ef42c26d1fddd1fc64dddfbd979d9bbda712f31a24b110afd2268852429",
+              "truth_sha256": "6f3d82a8733e21c99309f3ccaa219d77a2626f3157f4d9ceab1971dca9d33512"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 70,
+              "cosine": 0.9990696851929236,
+              "lsq_gain": 0.9906615478277353,
+              "norm_ratio": 0.9915840331362226,
+              "relative_l2": 0.04376984253143356,
+              "max_abs_err": 0.03970092535018921,
+              "rmse": 0.014167768625298411,
+              "truth_absmax": 0.7905153632164001,
+              "device_absmax": 0.78662109375,
+              "device_sha256": "8559f9bff0cd14d612328cfb7c4c2562071c16c0b77a9412df40401eab7d00da",
+              "truth_sha256": "541c3292528e7dc72f612b4328cb82af16f628199d914319c290455a1a2cf20d"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "z_cur",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 2.1055946064912288,
+              "delta_l2_ref": 2.162201270919678,
+              "delta_direction_cosine": 0.9781285196222146,
+              "base_sha256": "dcf4291a2f002220929455f08f207d3d4b347c424e7e34d808cf1363fa84ca26",
+              "pert_sha256": "af9bd03c1f950140bf72410dfe446ba22e4f56a8c75dcdc840b27e4e16d7394e"
+            },
+            {
+              "input": "z_goal",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 1.7425752909003862,
+              "delta_l2_ref": 1.6889102733431745,
+              "delta_direction_cosine": 0.9940560027616749,
+              "base_sha256": "dcf4291a2f002220929455f08f207d3d4b347c424e7e34d808cf1363fa84ca26",
+              "pert_sha256": "ef99309ad3bd5942c06c8bce6ece32fa055972307c5511627be00d0827960c06"
+            },
+            {
+              "input": "prev_action",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 0.3224868362882665,
+              "delta_l2_ref": 0.3013601019076073,
+              "delta_direction_cosine": 0.922337981931538,
+              "base_sha256": "dcf4291a2f002220929455f08f207d3d4b347c424e7e34d808cf1363fa84ca26",
+              "pert_sha256": "a6031b3f37a860ae0404406705aabbc7f0349e257930457f5c8d35dcfc2aec3c"
+            },
+            {
+              "input": "proprio",
+              "moved": true,
+              "pass": false,
+              "delta_l2_device": 0.12466580005997893,
+              "delta_l2_ref": 0.10173140834663727,
+              "delta_direction_cosine": 0.5897357024496599,
+              "base_sha256": "dcf4291a2f002220929455f08f207d3d4b347c424e7e34d808cf1363fa84ca26",
+              "pert_sha256": "6601f9522420cbd3072068ebac89659b571efa6c5066c6d949b2c79e7bdcc4ad"
+            }
+          ]
+        }
+      }
+    },
+    "iz18m_predictor": {
+      "cm1": {
+        "name": "iz18m_predictor",
+        "onnx": "artifacts/onnx/iz18m_predictor.onnx",
+        "om": "artifacts/om/iz18m_predictor_cm1.om",
+        "compile_mode": 1,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 1.36,
+        "ok": true,
+        "om_bytes": 9434386,
+        "warn_count": 0,
+        "sample_warns": [],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/iz18m_predictor_cm1.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/iz18m_predictor_cm1.om",
+          "bytes": 9434386,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "emb_ctx",
+              "size": 2304,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                192
+              ]
+            },
+            {
+              "index": 1,
+              "name": "act_ctx",
+              "size": 864,
+              "stride": 288,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                70
+              ]
+            },
+            {
+              "index": 2,
+              "name": "proprio_ctx",
+              "size": 192,
+              "stride": 64,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                14
+              ]
+            },
+            {
+              "index": 3,
+              "name": "task_buf",
+              "size": 64,
+              "stride": 64,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                16
+              ]
+            },
+            {
+              "index": 4,
+              "name": "work_buf",
+              "size": 75520,
+              "stride": 75520,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                18880
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 2304,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                192
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 3,
+            "passed": 3,
+            "all_pass": true,
+            "cosine_min": 0.9999176702388666,
+            "cosine_mean": 0.9999181014715228,
+            "lsq_gain_min": 0.9961206652689508,
+            "lsq_gain_max": 0.9965910747440675,
+            "norm_ratio_min": 0.9962026768863449,
+            "norm_ratio_max": 0.9966718466204147,
+            "relative_l2_max": 0.013358252042004089,
+            "relative_l2_mean": 0.013276229190007788,
+            "max_abs_err_worst": 0.019744887948036194,
+            "rmse_max": 0.004900522872561861,
+            "rmse_mean": 0.004847963817597956,
+            "liveness_all_pass": false
+          },
+          "per_sample": [
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 576,
+              "cosine": 0.9999176702388666,
+              "lsq_gain": 0.9962179686478465,
+              "norm_ratio": 0.9962999937883524,
+              "relative_l2": 0.013331928854383527,
+              "max_abs_err": 0.013335824012756348,
+              "rmse": 0.004828629696957725,
+              "truth_absmax": 1.1939998865127563,
+              "device_absmax": 1.1806640625,
+              "device_sha256": "78838ade74854e84e53beed4fe3ffeceb58c7d45bb3fccadd4564b215a37f131",
+              "truth_sha256": "903bee6e2827785a48a11a45429f151400bc2c317becc8456998ed1c6f40bd5f"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 576,
+              "cosine": 0.9999189584047937,
+              "lsq_gain": 0.9965910747440675,
+              "norm_ratio": 0.9966718466204147,
+              "relative_l2": 0.013138506673635747,
+              "max_abs_err": 0.01528564840555191,
+              "rmse": 0.004814738883274283,
+              "truth_absmax": 1.414588451385498,
+              "device_absmax": 1.4013671875,
+              "device_sha256": "bb582ec23dc850d95c57f3a44b67622dbe7285882b31bf820b42f2807e9f6ad3",
+              "truth_sha256": "5f80d28179a6fc1ffd89eddfe0b69bd8c4b473cba344bc8593a42faa9edcc0da"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 576,
+              "cosine": 0.9999176757709081,
+              "lsq_gain": 0.9961206652689508,
+              "norm_ratio": 0.9962026768863449,
+              "relative_l2": 0.013358252042004089,
+              "max_abs_err": 0.019744887948036194,
+              "rmse": 0.004900522872561861,
+              "truth_absmax": 1.2914073467254639,
+              "device_absmax": 1.27734375,
+              "device_sha256": "8063439e5338a6fcc4888a2b12ac4edbc5c572b97115ec09d8596b46c96260c4",
+              "truth_sha256": "33352803c637f703dd97db1cf24a52fab6827ba4a4521d8a0342f691a1fcba78"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "emb_ctx",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 2.210956971888173,
+              "delta_l2_ref": 2.2247680755313035,
+              "delta_direction_cosine": 0.9994971297918144,
+              "base_sha256": "78838ade74854e84e53beed4fe3ffeceb58c7d45bb3fccadd4564b215a37f131",
+              "pert_sha256": "70a9408d38951f436fdfa317fa168d1c955a85bcd78d3ffd2b24e3e735c3c2f7"
+            },
+            {
+              "input": "act_ctx",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 0.08873546185762383,
+              "delta_l2_ref": 0.07795486696441566,
+              "delta_direction_cosine": 0.8773696589220948,
+              "base_sha256": "78838ade74854e84e53beed4fe3ffeceb58c7d45bb3fccadd4564b215a37f131",
+              "pert_sha256": "9ed88751e830a97b3f11d7eaa30e13f27a415a08782bdc867cd021eb573b99b2"
+            },
+            {
+              "input": "proprio_ctx",
+              "moved": true,
+              "pass": false,
+              "delta_l2_device": 0.04860552592965104,
+              "delta_l2_ref": 0.03834822937803846,
+              "delta_direction_cosine": 0.6107920010346013,
+              "base_sha256": "78838ade74854e84e53beed4fe3ffeceb58c7d45bb3fccadd4564b215a37f131",
+              "pert_sha256": "53b58e18c2364ffd34b3f6c6701c7e840a389726b5bcf54f42348a953e6df34d"
+            }
+          ]
+        }
+      },
+      "cm0": {
+        "name": "iz18m_predictor",
+        "onnx": "artifacts/onnx/iz18m_predictor.onnx",
+        "om": "artifacts/om/iz18m_predictor_cm0.om",
+        "compile_mode": 0,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 1.34,
+        "ok": true,
+        "om_bytes": 9433316,
+        "warn_count": 0,
+        "sample_warns": [],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/iz18m_predictor_cm0.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/iz18m_predictor_cm0.om",
+          "bytes": 9433316,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "emb_ctx",
+              "size": 2304,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                192
+              ]
+            },
+            {
+              "index": 1,
+              "name": "act_ctx",
+              "size": 864,
+              "stride": 288,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                70
+              ]
+            },
+            {
+              "index": 2,
+              "name": "proprio_ctx",
+              "size": 192,
+              "stride": 64,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                14
+              ]
+            },
+            {
+              "index": 3,
+              "name": "task_buf",
+              "size": 64,
+              "stride": 64,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                16
+              ]
+            },
+            {
+              "index": 4,
+              "name": "work_buf",
+              "size": 44800,
+              "stride": 44800,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                11200
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 2304,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                192
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 3,
+            "passed": 3,
+            "all_pass": true,
+            "cosine_min": 0.9995436206323913,
+            "cosine_mean": 0.9995622542368009,
+            "lsq_gain_min": 0.9934481278710846,
+            "lsq_gain_max": 0.9943345889963977,
+            "norm_ratio_min": 0.9939017241113995,
+            "norm_ratio_max": 0.9947689532144218,
+            "relative_l2_max": 0.030730789925481894,
+            "relative_l2_mean": 0.030030394241066904,
+            "max_abs_err_worst": 0.03996381163597107,
+            "rmse_max": 0.011261609317050867,
+            "rmse_mean": 0.010966146958819506,
+            "liveness_all_pass": false
+          },
+          "per_sample": [
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 576,
+              "cosine": 0.9995633516540493,
+              "lsq_gain": 0.9943345889963977,
+              "norm_ratio": 0.9947689532144218,
+              "relative_l2": 0.0299348005926465,
+              "max_abs_err": 0.033806800842285156,
+              "rmse": 0.010841947080045706,
+              "truth_absmax": 1.1939998865127563,
+              "device_absmax": 1.205078125,
+              "device_sha256": "ce4933afa42a1507d806a55d37d95eca6fe8be9c9fd1b205e5c956fcd6b7620d",
+              "truth_sha256": "903bee6e2827785a48a11a45429f151400bc2c317becc8456998ed1c6f40bd5f"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 576,
+              "cosine": 0.9995436206323913,
+              "lsq_gain": 0.9934481278710846,
+              "norm_ratio": 0.9939017241113995,
+              "relative_l2": 0.030730789925481894,
+              "max_abs_err": 0.03996381163597107,
+              "rmse": 0.011261609317050867,
+              "truth_absmax": 1.414588451385498,
+              "device_absmax": 1.39453125,
+              "device_sha256": "85cb9d27ea07f257d92371bb0c5ae1b5918cda4cacbeab2e7480e1c221d1bc46",
+              "truth_sha256": "5f80d28179a6fc1ffd89eddfe0b69bd8c4b473cba344bc8593a42faa9edcc0da"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 576,
+              "cosine": 0.9995797904239622,
+              "lsq_gain": 0.9940999776680084,
+              "norm_ratio": 0.9945178836062407,
+              "relative_l2": 0.029425592205072324,
+              "max_abs_err": 0.03406868129968643,
+              "rmse": 0.010794884479361945,
+              "truth_absmax": 1.2914073467254639,
+              "device_absmax": 1.2646484375,
+              "device_sha256": "d13d03f420619015a9f14b697536d8f590d8e9e5bf2bfef5b3cabde030a944cc",
+              "truth_sha256": "33352803c637f703dd97db1cf24a52fab6827ba4a4521d8a0342f691a1fcba78"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "emb_ctx",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 2.144089757573411,
+              "delta_l2_ref": 2.2247680755313035,
+              "delta_direction_cosine": 0.9838239580216157,
+              "base_sha256": "ce4933afa42a1507d806a55d37d95eca6fe8be9c9fd1b205e5c956fcd6b7620d",
+              "pert_sha256": "1648bdd411566e1907a6f791b3c6a4e999e93eaa75bf7c4e8378a926bf8f126b"
+            },
+            {
+              "input": "act_ctx",
+              "moved": true,
+              "pass": false,
+              "delta_l2_device": 0.23171195432455996,
+              "delta_l2_ref": 0.07795486696441566,
+              "delta_direction_cosine": 0.26280107762437066,
+              "base_sha256": "ce4933afa42a1507d806a55d37d95eca6fe8be9c9fd1b205e5c956fcd6b7620d",
+              "pert_sha256": "cf3fa9af92749bf7d2fe68f271065549a0d66065c051ce7e169019ab978e44ad"
+            },
+            {
+              "input": "proprio_ctx",
+              "moved": true,
+              "pass": false,
+              "delta_l2_device": 0.2078478112730907,
+              "delta_l2_ref": 0.03834822937803846,
+              "delta_direction_cosine": 0.11486139102808354,
+              "base_sha256": "ce4933afa42a1507d806a55d37d95eca6fe8be9c9fd1b205e5c956fcd6b7620d",
+              "pert_sha256": "e4bd039ac1d27bf96348978dba9de784723733bef7f7a898054ded1da6e7ba30"
+            }
+          ]
+        }
+      }
+    },
+    "intact_jepa_encoder": {
+      "cm1": {
+        "name": "intact_jepa_encoder",
+        "onnx": "artifacts/onnx/intact_jepa_encoder.onnx",
+        "om": "artifacts/om/intact_jepa_encoder_cm1.om",
+        "compile_mode": 1,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 8.82,
+        "ok": true,
+        "om_bytes": 7359191,
+        "warn_count": 25,
+        "sample_warns": [
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.2/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000]."
+        ],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/intact_jepa_encoder_cm1.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/intact_jepa_encoder_cm1.om",
+          "bytes": 7359191,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "pixels",
+              "size": 602112,
+              "stride": 896,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                224,
+                224
+              ]
+            },
+            {
+              "index": 1,
+              "name": "task_buf",
+              "size": 48,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                12
+              ]
+            },
+            {
+              "index": 2,
+              "name": "work_buf",
+              "size": 1307648,
+              "stride": 1307648,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                326912
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 4,
+            "passed": 0,
+            "all_pass": false,
+            "cosine_min": 0.9488088086437546,
+            "cosine_mean": 0.9650738351863416,
+            "lsq_gain_min": 0.8006135639407528,
+            "lsq_gain_max": 1.124434693850961,
+            "norm_ratio_min": 0.8438091601248571,
+            "norm_ratio_max": 1.1369232406493563,
+            "relative_l2_max": 0.3328464673526087,
+            "relative_l2_mean": 0.27909110601238796,
+            "max_abs_err_worst": 0.8594346046447754,
+            "rmse_max": 0.282476068173004,
+            "rmse_mean": 0.2628599569618004,
+            "liveness_all_pass": true
+          },
+          "per_sample": [
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9709152114337438,
+              "lsq_gain": 1.0571832993255477,
+              "norm_ratio": 1.0888523393967764,
+              "relative_l2": 0.26689477019742675,
+              "max_abs_err": 0.7128036320209503,
+              "rmse": 0.2610251865601454,
+              "truth_absmax": 3.368391275405884,
+              "device_absmax": 3.7265625,
+              "device_sha256": "746d53b7c458f8a925fc362bb3af0b2927fd38ab3286d63e5ad48c6ce885256a",
+              "truth_sha256": "da3a5b0f2803f47d772aa901d84feb25b938df20e03052f16037087212acb462"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9890154881597263,
+              "lsq_gain": 1.124434693850961,
+              "norm_ratio": 1.1369232406493563,
+              "relative_l2": 0.20910539788994473,
+              "max_abs_err": 0.7114739418029785,
+              "rmse": 0.24810613066333614,
+              "truth_absmax": 3.176643133163452,
+              "device_absmax": 3.46484375,
+              "device_sha256": "fa489da2795dbe6c2d284806d06b706525c5d3db5b44d50928d75bf4e3ba6c76",
+              "truth_sha256": "8efbc3bd96e85ea97527ff13fb72e6295f917495e56d584db201043ec0ae0021"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9515558325081417,
+              "lsq_gain": 0.9006352601052247,
+              "norm_ratio": 0.9464870366369369,
+              "relative_l2": 0.30751778860957163,
+              "max_abs_err": 0.8594346046447754,
+              "rmse": 0.282476068173004,
+              "truth_absmax": 2.5928330421447754,
+              "device_absmax": 2.138671875,
+              "device_sha256": "0535669aca45da5414efb5debac72a092928f9f8dbdebadfa61319e31ee6d726",
+              "truth_sha256": "c5bff64f2856ce732328e9472256a3e063fe1a6d94bcd84cb5e780d2c478a51f"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9488088086437546,
+              "lsq_gain": 0.8006135639407528,
+              "norm_ratio": 0.8438091601248571,
+              "relative_l2": 0.3328464673526087,
+              "max_abs_err": 0.6734048128128052,
+              "rmse": 0.25983244245071624,
+              "truth_absmax": 2.380584239959717,
+              "device_absmax": 1.9541015625,
+              "device_sha256": "72dc28ab8f10d6ac7019930230bccde30014e09389bae8cd67920a5af167cb82",
+              "truth_sha256": "e775aa5a4973ed49be73cf9bad6f132fa2a256d6db6c0ceffe61f759249e4060"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "pixels",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 22.55791327846072,
+              "delta_l2_ref": 24.879295318757354,
+              "delta_direction_cosine": 0.9956356347618142,
+              "base_sha256": "746d53b7c458f8a925fc362bb3af0b2927fd38ab3286d63e5ad48c6ce885256a",
+              "pert_sha256": "8cec3ce3022e469c7c6dcf0a3d04220ce411dc720963e5984fe57103ce2e8f07"
+            }
+          ]
+        }
+      },
+      "cm1_prof": {
+        "name": "intact_jepa_encoder_prof",
+        "onnx": "artifacts/onnx/intact_jepa_encoder.onnx",
+        "om": "artifacts/om/intact_jepa_encoder_cm1_prof.om",
+        "compile_mode": 1,
+        "online_model_type": 2,
+        "atc_rc": 0,
+        "compile_sec": 8.84,
+        "ok": true,
+        "om_bytes": 7359196,
+        "warn_count": 25,
+        "sample_warns": [
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.2/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000]."
+        ],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/intact_jepa_encoder_cm1_prof.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/intact_jepa_encoder_cm1_prof.om",
+          "bytes": 7359196,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "pixels",
+              "size": 602112,
+              "stride": 896,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                224,
+                224
+              ]
+            },
+            {
+              "index": 1,
+              "name": "task_buf",
+              "size": 48,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                12
+              ]
+            },
+            {
+              "index": 2,
+              "name": "work_buf",
+              "size": 1307648,
+              "stride": 1307648,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                326912
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            }
+          ]
+        }
+      },
+      "cm0": {
+        "name": "intact_jepa_encoder",
+        "onnx": "artifacts/onnx/intact_jepa_encoder.onnx",
+        "om": "artifacts/om/intact_jepa_encoder_cm0.om",
+        "compile_mode": 0,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 8.89,
+        "ok": true,
+        "om_bytes": 7180732,
+        "warn_count": 25,
+        "sample_warns": [
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.2/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000]."
+        ],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/intact_jepa_encoder_cm0.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/intact_jepa_encoder_cm0.om",
+          "bytes": 7180732,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "pixels",
+              "size": 602112,
+              "stride": 896,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                224,
+                224
+              ]
+            },
+            {
+              "index": 1,
+              "name": "task_buf",
+              "size": 48,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                12
+              ]
+            },
+            {
+              "index": 2,
+              "name": "work_buf",
+              "size": 1110272,
+              "stride": 1110272,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                277568
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 4,
+            "passed": 0,
+            "all_pass": false,
+            "cosine_min": 0.573999118029931,
+            "cosine_mean": 0.822366829650174,
+            "lsq_gain_min": 0.4777582585116291,
+            "lsq_gain_max": 1.4693189013434935,
+            "norm_ratio_min": 0.8323327397285593,
+            "norm_ratio_max": 1.5389360015793547,
+            "relative_l2_max": 0.8586391981506502,
+            "relative_l2_mean": 0.6865163167146423,
+            "max_abs_err_worst": 2.11798757314682,
+            "rmse_max": 0.7777642233166506,
+            "rmse_mean": 0.6536967697125002,
+            "liveness_all_pass": false
+          },
+          "per_sample": [
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.931713512620219,
+              "lsq_gain": 1.302564660228107,
+              "norm_ratio": 1.398031307461624,
+              "relative_l2": 0.5910687068240404,
+              "max_abs_err": 1.445072591304779,
+              "rmse": 0.578069848856471,
+              "truth_absmax": 3.368391275405884,
+              "device_absmax": 3.759765625,
+              "device_sha256": "5f27afaaf654971a680aabfad6d1645d8f21ab81395fa79ee97358216541ddfa",
+              "truth_sha256": "da3a5b0f2803f47d772aa901d84feb25b938df20e03052f16037087212acb462"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9547628360344969,
+              "lsq_gain": 1.4693189013434935,
+              "norm_ratio": 1.5389360015793547,
+              "relative_l2": 0.6555045493892963,
+              "max_abs_err": 2.11798757314682,
+              "rmse": 0.7777642233166506,
+              "truth_absmax": 3.176643133163452,
+              "device_absmax": 4.55859375,
+              "device_sha256": "b85826b8203eb44a860e23037aca8d98e1a8127442c3b4c4ea70fc922ad2a75e",
+              "truth_sha256": "8efbc3bd96e85ea97527ff13fb72e6295f917495e56d584db201043ec0ae0021"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.8289918519160494,
+              "lsq_gain": 0.9466368016301573,
+              "norm_ratio": 1.1419132762791275,
+              "relative_l2": 0.6408528124945824,
+              "max_abs_err": 1.8047343492507935,
+              "rmse": 0.5886670282378796,
+              "truth_absmax": 2.5928330421447754,
+              "device_absmax": 2.84765625,
+              "device_sha256": "9427332be4587912e25bc8658ec4b1e95309df66ea0768678fc6700b26423ef1",
+              "truth_sha256": "c5bff64f2856ce732328e9472256a3e063fe1a6d94bcd84cb5e780d2c478a51f"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.573999118029931,
+              "lsq_gain": 0.4777582585116291,
+              "norm_ratio": 0.8323327397285593,
+              "relative_l2": 0.8586391981506502,
+              "max_abs_err": 1.8235599398612976,
+              "rmse": 0.6702859784389998,
+              "truth_absmax": 2.380584239959717,
+              "device_absmax": 1.9345703125,
+              "device_sha256": "1a9b4a0de5c304710deacd6ffa901207e17668537fc8010fb1d419fa9b3a1563",
+              "truth_sha256": "e775aa5a4973ed49be73cf9bad6f132fa2a256d6db6c0ceffe61f759249e4060"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "pixels",
+              "moved": true,
+              "pass": false,
+              "delta_l2_device": 24.96713801194363,
+              "delta_l2_ref": 24.879295318757354,
+              "delta_direction_cosine": 0.3957461005121941,
+              "base_sha256": "5f27afaaf654971a680aabfad6d1645d8f21ab81395fa79ee97358216541ddfa",
+              "pert_sha256": "c9eeb7026c534b0b0987b676c0791f42142d63973570971f21ba6a8e8683c6d5"
+            }
+          ]
+        }
+      },
+      "cm0_prof": {
+        "name": "intact_jepa_encoder_prof",
+        "onnx": "artifacts/onnx/intact_jepa_encoder.onnx",
+        "om": "artifacts/om/intact_jepa_encoder_cm0_prof.om",
+        "compile_mode": 0,
+        "online_model_type": 2,
+        "atc_rc": 0,
+        "compile_sec": 8.87,
+        "ok": true,
+        "om_bytes": 7180737,
+        "warn_count": 25,
+        "sample_warns": [
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.2/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000]."
+        ],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/intact_jepa_encoder_cm0_prof.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/intact_jepa_encoder_cm0_prof.om",
+          "bytes": 7180737,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "pixels",
+              "size": 602112,
+              "stride": 896,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                224,
+                224
+              ]
+            },
+            {
+              "index": 1,
+              "name": "task_buf",
+              "size": 48,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                12
+              ]
+            },
+            {
+              "index": 2,
+              "name": "work_buf",
+              "size": 1110272,
+              "stride": 1110272,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                277568
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "iz18m_encoder_3view": {
+      "cm1": {
+        "name": "iz18m_encoder_3view",
+        "onnx": "artifacts/onnx/iz18m_encoder_3view.onnx",
+        "om": "artifacts/om/iz18m_encoder_3view_cm1.om",
+        "compile_mode": 1,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 13.97,
+        "ok": true,
+        "om_bytes": 20867116,
+        "warn_count": 75,
+        "sample_warns": [
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_before_2/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_after_2/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_before_2/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_after_2/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.2/layernorm_before_2/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000]."
+        ],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/iz18m_encoder_3view_cm1.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/iz18m_encoder_3view_cm1.om",
+          "bytes": 20867116,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "cam_left",
+              "size": 602112,
+              "stride": 896,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                224,
+                224
+              ]
+            },
+            {
+              "index": 1,
+              "name": "cam_head",
+              "size": 602112,
+              "stride": 896,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                224,
+                224
+              ]
+            },
+            {
+              "index": 2,
+              "name": "cam_right",
+              "size": 602112,
+              "stride": 896,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                224,
+                224
+              ]
+            },
+            {
+              "index": 3,
+              "name": "task_buf",
+              "size": 64,
+              "stride": 64,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                16
+              ]
+            },
+            {
+              "index": 4,
+              "name": "work_buf",
+              "size": 1307648,
+              "stride": 1307648,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                326912
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 3,
+            "passed": 0,
+            "all_pass": false,
+            "cosine_min": 0.9993245704571089,
+            "cosine_mean": 0.9995313650124124,
+            "lsq_gain_min": 0.9403688262673843,
+            "lsq_gain_max": 0.9457788901024742,
+            "norm_ratio_min": 0.9407888151771733,
+            "norm_ratio_max": 0.9460476180779341,
+            "relative_l2_max": 0.06592376072177186,
+            "relative_l2_mean": 0.06313939643582661,
+            "max_abs_err_worst": 0.06624114513397217,
+            "rmse_max": 0.025137852855084238,
+            "rmse_mean": 0.02363547422060513,
+            "liveness_all_pass": true
+          },
+          "per_sample": [
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9993245704571089,
+              "lsq_gain": 0.9453469126127414,
+              "norm_ratio": 0.9459858594093438,
+              "relative_l2": 0.06477206942001955,
+              "max_abs_err": 0.06624114513397217,
+              "rmse": 0.024805279566864038,
+              "truth_absmax": 1.2488583326339722,
+              "device_absmax": 1.1826171875,
+              "device_sha256": "467d8860092a29d845a1c44e4f0c5eaaff1401bad00211aae512648e1f35b0ec",
+              "truth_sha256": "ce8017ba74698bea4948fdd832cbfcd32372d6ae85007f9ea1de80b593ccc6ef"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9995535779092889,
+              "lsq_gain": 0.9403688262673843,
+              "norm_ratio": 0.9407888151771733,
+              "relative_l2": 0.06592376072177186,
+              "max_abs_err": 0.06332814693450928,
+              "rmse": 0.025137852855084238,
+              "truth_absmax": 1.1473125219345093,
+              "device_absmax": 1.083984375,
+              "device_sha256": "75f9bf9d2e428a4dcf2c2b50ee2ea4d8263ee1ee1898fff7c40f689e1f6e65ef",
+              "truth_sha256": "a1b9604cf0dea5d26006e09a1497f13954bbbe70ed150bffe7bffe9151ff9fad"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9997159466708391,
+              "lsq_gain": 0.9457788901024742,
+              "norm_ratio": 0.9460476180779341,
+              "relative_l2": 0.0587223591656884,
+              "max_abs_err": 0.05871379375457764,
+              "rmse": 0.02096329023986711,
+              "truth_absmax": 0.9927958250045776,
+              "device_absmax": 0.93408203125,
+              "device_sha256": "d3ad84f6b5530c37daa2f0ee389c88d01f7d5f184b76c15b96302df17eff43cd",
+              "truth_sha256": "0d29d6ea4f1926790594e778ffaa00f721c2e710aa293d6a2476672d4861975b"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "cam_left",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 0.9728790001244524,
+              "delta_l2_ref": 1.0624933326863568,
+              "delta_direction_cosine": 0.9985688470886467,
+              "base_sha256": "467d8860092a29d845a1c44e4f0c5eaaff1401bad00211aae512648e1f35b0ec",
+              "pert_sha256": "5d1c1a430b9cd3c27bb5f609740f0c080ce7557c12cb5432051cf8f6d477d5c0"
+            },
+            {
+              "input": "cam_head",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 0.3074737291793917,
+              "delta_l2_ref": 0.32380690369288545,
+              "delta_direction_cosine": 0.9927495879378249,
+              "base_sha256": "467d8860092a29d845a1c44e4f0c5eaaff1401bad00211aae512648e1f35b0ec",
+              "pert_sha256": "e7c7c91cf7549edf212562f707ec16361cab7a0be78acae88deaa031d4055306"
+            },
+            {
+              "input": "cam_right",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 0.2364112405464348,
+              "delta_l2_ref": 0.24447672371287987,
+              "delta_direction_cosine": 0.9875247776410039,
+              "base_sha256": "467d8860092a29d845a1c44e4f0c5eaaff1401bad00211aae512648e1f35b0ec",
+              "pert_sha256": "12057d5b0240636b5b2bd00ba43d42a1c1a6b76e51f49f77c56bad9bde5765ae"
+            }
+          ]
+        }
+      },
+      "cm0": {
+        "name": "iz18m_encoder_3view",
+        "onnx": "artifacts/onnx/iz18m_encoder_3view.onnx",
+        "om": "artifacts/om/iz18m_encoder_3view_cm0.om",
+        "compile_mode": 0,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 13.92,
+        "ok": true,
+        "om_bytes": 20331469,
+        "warn_count": 75,
+        "sample_warns": [
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_before_2/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_after_2/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_before_2/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_after_2/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.2/layernorm_before_2/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000]."
+        ],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/iz18m_encoder_3view_cm0.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/iz18m_encoder_3view_cm0.om",
+          "bytes": 20331469,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "cam_left",
+              "size": 602112,
+              "stride": 896,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                224,
+                224
+              ]
+            },
+            {
+              "index": 1,
+              "name": "cam_head",
+              "size": 602112,
+              "stride": 896,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                224,
+                224
+              ]
+            },
+            {
+              "index": 2,
+              "name": "cam_right",
+              "size": 602112,
+              "stride": 896,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                224,
+                224
+              ]
+            },
+            {
+              "index": 3,
+              "name": "task_buf",
+              "size": 64,
+              "stride": 64,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                16
+              ]
+            },
+            {
+              "index": 4,
+              "name": "work_buf",
+              "size": 1110272,
+              "stride": 1110272,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                277568
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 3,
+            "passed": 0,
+            "all_pass": false,
+            "cosine_min": 0.9115502476904563,
+            "cosine_mean": 0.9589634830722801,
+            "lsq_gain_min": 0.8888386569430516,
+            "lsq_gain_max": 1.0044288919173034,
+            "norm_ratio_min": 0.9750846529799669,
+            "norm_ratio_max": 1.0163895846965803,
+            "relative_l2_max": 0.4160682234813896,
+            "relative_l2_mean": 0.26203474620381534,
+            "max_abs_err_worst": 0.4966554641723633,
+            "rmse_max": 0.15865390058212026,
+            "rmse_mean": 0.0982641975798866,
+            "liveness_all_pass": false
+          },
+          "per_sample": [
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9882321769532425,
+              "lsq_gain": 1.0044288919173034,
+              "norm_ratio": 1.0163895846965803,
+              "relative_l2": 0.15553136032671908,
+              "max_abs_err": 0.14637994766235352,
+              "rmse": 0.059562692822139704,
+              "truth_absmax": 1.2488583326339722,
+              "device_absmax": 1.2412109375,
+              "device_sha256": "ec2db64cf0b03bf2f72a91e7914c9f14fb0f1cab1057453ca2e92fc0de58a1c7",
+              "truth_sha256": "ce8017ba74698bea4948fdd832cbfcd32372d6ae85007f9ea1de80b593ccc6ef"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9115502476904563,
+              "lsq_gain": 0.8888386569430516,
+              "norm_ratio": 0.9750846529799669,
+              "relative_l2": 0.4160682234813896,
+              "max_abs_err": 0.4966554641723633,
+              "rmse": 0.15865390058212026,
+              "truth_absmax": 1.1473125219345093,
+              "device_absmax": 1.0625,
+              "device_sha256": "19af3b8e11cdd0302c445ef0787f820bd48b5d06c2b5ca7936086070d7ca7df3",
+              "truth_sha256": "a1b9604cf0dea5d26006e09a1497f13954bbbe70ed150bffe7bffe9151ff9fad"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.977108024573141,
+              "lsq_gain": 0.9815409842202577,
+              "norm_ratio": 1.0045368163351778,
+              "relative_l2": 0.21450465480333733,
+              "max_abs_err": 0.19234967976808548,
+              "rmse": 0.07657599933539984,
+              "truth_absmax": 0.9927958250045776,
+              "device_absmax": 0.8837890625,
+              "device_sha256": "dc16e0b5343d208f4c6eb66fc0ff9f24c972aebeeb2375be2108c78183456a04",
+              "truth_sha256": "0d29d6ea4f1926790594e778ffaa00f721c2e710aa293d6a2476672d4861975b"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "cam_left",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 1.0653645275312917,
+              "delta_l2_ref": 1.0624933326863568,
+              "delta_direction_cosine": 0.915735813549993,
+              "base_sha256": "ec2db64cf0b03bf2f72a91e7914c9f14fb0f1cab1057453ca2e92fc0de58a1c7",
+              "pert_sha256": "0a6e1c0327fe4a7ec05907afde5969d421a4a31f1a19fbf4392bde34913280ee"
+            },
+            {
+              "input": "cam_head",
+              "moved": true,
+              "pass": false,
+              "delta_l2_device": 0.4451951284039422,
+              "delta_l2_ref": 0.32380690369288545,
+              "delta_direction_cosine": 0.6732127224258136,
+              "base_sha256": "ec2db64cf0b03bf2f72a91e7914c9f14fb0f1cab1057453ca2e92fc0de58a1c7",
+              "pert_sha256": "90ee5dec9424aaec0484726524574a125d733d66f0157795366892778a32ebb2"
+            },
+            {
+              "input": "cam_right",
+              "moved": true,
+              "pass": false,
+              "delta_l2_device": 0.35848248552696205,
+              "delta_l2_ref": 0.24447672371287987,
+              "delta_direction_cosine": 0.6973004144279182,
+              "base_sha256": "ec2db64cf0b03bf2f72a91e7914c9f14fb0f1cab1057453ca2e92fc0de58a1c7",
+              "pert_sha256": "fc90586c91d3f8b152af7f2765824ee7ca90dd03a78514e150346ea677f7b29e"
+            }
+          ]
+        }
+      },
+      "cm1_prof": {
+        "name": "iz18m_encoder_3view_prof",
+        "onnx": "artifacts/onnx/iz18m_encoder_3view.onnx",
+        "om": "artifacts/om/iz18m_encoder_3view_cm1_prof.om",
+        "compile_mode": 1,
+        "online_model_type": 2,
+        "atc_rc": 0,
+        "compile_sec": 13.92,
+        "ok": true,
+        "om_bytes": 20867121,
+        "warn_count": 75,
+        "sample_warns": [
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_before_2/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_after_2/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_before_2/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_after_2/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.2/layernorm_before_2/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000]."
+        ],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/iz18m_encoder_3view_cm1_prof.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/iz18m_encoder_3view_cm1_prof.om",
+          "bytes": 20867121,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "cam_left",
+              "size": 602112,
+              "stride": 896,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                224,
+                224
+              ]
+            },
+            {
+              "index": 1,
+              "name": "cam_head",
+              "size": 602112,
+              "stride": 896,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                224,
+                224
+              ]
+            },
+            {
+              "index": 2,
+              "name": "cam_right",
+              "size": 602112,
+              "stride": 896,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                224,
+                224
+              ]
+            },
+            {
+              "index": 3,
+              "name": "task_buf",
+              "size": 64,
+              "stride": 64,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                16
+              ]
+            },
+            {
+              "index": 4,
+              "name": "work_buf",
+              "size": 1307648,
+              "stride": 1307648,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                326912
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            }
+          ]
+        }
+      },
+      "cm0_prof": {
+        "name": "iz18m_encoder_3view_prof",
+        "onnx": "artifacts/onnx/iz18m_encoder_3view.onnx",
+        "om": "artifacts/om/iz18m_encoder_3view_cm0_prof.om",
+        "compile_mode": 0,
+        "online_model_type": 2,
+        "atc_rc": 0,
+        "compile_sec": 13.89,
+        "ok": true,
+        "om_bytes": 20331474,
+        "warn_count": 75,
+        "sample_warns": [
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_before_2/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_after_2/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_before_2/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_after_2/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.2/layernorm_before_2/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000]."
+        ],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/iz18m_encoder_3view_cm0_prof.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/iz18m_encoder_3view_cm0_prof.om",
+          "bytes": 20331474,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "cam_left",
+              "size": 602112,
+              "stride": 896,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                224,
+                224
+              ]
+            },
+            {
+              "index": 1,
+              "name": "cam_head",
+              "size": 602112,
+              "stride": 896,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                224,
+                224
+              ]
+            },
+            {
+              "index": 2,
+              "name": "cam_right",
+              "size": 602112,
+              "stride": 896,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                224,
+                224
+              ]
+            },
+            {
+              "index": 3,
+              "name": "task_buf",
+              "size": 64,
+              "stride": 64,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                16
+              ]
+            },
+            {
+              "index": 4,
+              "name": "work_buf",
+              "size": 1110272,
+              "stride": 1110272,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                277568
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "iz18m_vision_1view": {
+      "cm1": {
+        "name": "iz18m_vision_1view",
+        "onnx": "artifacts/onnx/iz18m_vision_1view.onnx",
+        "om": "artifacts/om/iz18m_vision_1view_cm1.om",
+        "compile_mode": 1,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 7.0,
+        "ok": true,
+        "om_bytes": 6550646,
+        "warn_count": 25,
+        "sample_warns": [
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.2/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000]."
+        ],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/iz18m_vision_1view_cm1.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/iz18m_vision_1view_cm1.om",
+          "bytes": 6550646,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "cam",
+              "size": 602112,
+              "stride": 896,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                224,
+                224
+              ]
+            },
+            {
+              "index": 1,
+              "name": "task_buf",
+              "size": 48,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                12
+              ]
+            },
+            {
+              "index": 2,
+              "name": "work_buf",
+              "size": 1307648,
+              "stride": 1307648,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                326912
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 3,
+            "passed": 3,
+            "all_pass": true,
+            "cosine_min": 0.999484045042124,
+            "cosine_mean": 0.9995392518000475,
+            "lsq_gain_min": 0.9991927374622446,
+            "lsq_gain_max": 0.9995745209236333,
+            "norm_ratio_min": 0.9996994581337239,
+            "norm_ratio_max": 1.0000123660923463,
+            "relative_l2_max": 0.0321235556775032,
+            "relative_l2_mean": 0.030256609822886128,
+            "max_abs_err_worst": 0.10959902033209801,
+            "rmse_max": 0.03249649300861468,
+            "rmse_mean": 0.030582466343915204,
+            "liveness_all_pass": true
+          },
+          "per_sample": [
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.999484045042124,
+              "lsq_gain": 0.9994964047541236,
+              "norm_ratio": 1.0000123660923463,
+              "relative_l2": 0.0321235556775032,
+              "max_abs_err": 0.10959902033209801,
+              "rmse": 0.03249649300861468,
+              "truth_absmax": 3.312181234359741,
+              "device_absmax": 3.341796875,
+              "device_sha256": "57483a89f4d363bb299a501a49967ab375c1a47cd486ae069620cbf5cf135908",
+              "truth_sha256": "2f386b6a0aecbcbd49fc3dcff7efba81ed5c45332ec2ae4d043514a030fb16d9"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9994931269919609,
+              "lsq_gain": 0.9991927374622446,
+              "norm_ratio": 0.9996994581337239,
+              "relative_l2": 0.0318360121304757,
+              "max_abs_err": 0.10956752300262451,
+              "rmse": 0.03216906059273996,
+              "truth_absmax": 2.530647039413452,
+              "device_absmax": 2.51953125,
+              "device_sha256": "4ca3ff7d76155e03b7eb139fe69be8a3ba68e00ec8a2728dabafdbe6e696d55a",
+              "truth_sha256": "08cbba57ba9ea8426e3ad42e875d741290c8f021dd6f3d4d2183143a01f381ac"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9996405833660578,
+              "lsq_gain": 0.9995745209236333,
+              "norm_ratio": 0.9999339138050978,
+              "relative_l2": 0.026810261660679492,
+              "max_abs_err": 0.08375507593154907,
+              "rmse": 0.02708184543039096,
+              "truth_absmax": 3.283872604370117,
+              "device_absmax": 3.296875,
+              "device_sha256": "49fba70e6d270c01b47b42a9695e143169ea63b68eecd980dfd16fb03713224f",
+              "truth_sha256": "f686041a9893585a623a3b12909fe9a94319c75091f4384a8e9e3a8a40233d97"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "cam",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 1.7483261244475081,
+              "delta_l2_ref": 1.795700279823403,
+              "delta_direction_cosine": 0.9976251744706269,
+              "base_sha256": "57483a89f4d363bb299a501a49967ab375c1a47cd486ae069620cbf5cf135908",
+              "pert_sha256": "1ed05fefff0506823ffc00d81474966a0f631461e2ed33059d5550de07924f3e"
+            }
+          ]
+        }
+      },
+      "cm1_prof": {
+        "name": "iz18m_vision_1view_prof",
+        "onnx": "artifacts/onnx/iz18m_vision_1view.onnx",
+        "om": "artifacts/om/iz18m_vision_1view_cm1_prof.om",
+        "compile_mode": 1,
+        "online_model_type": 2,
+        "atc_rc": 0,
+        "compile_sec": 6.97,
+        "ok": true,
+        "om_bytes": 6550651,
+        "warn_count": 25,
+        "sample_warns": [
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.2/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000]."
+        ],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/iz18m_vision_1view_cm1_prof.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/iz18m_vision_1view_cm1_prof.om",
+          "bytes": 6550651,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "cam",
+              "size": 602112,
+              "stride": 896,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                224,
+                224
+              ]
+            },
+            {
+              "index": 1,
+              "name": "task_buf",
+              "size": 48,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                12
+              ]
+            },
+            {
+              "index": 2,
+              "name": "work_buf",
+              "size": 1307648,
+              "stride": 1307648,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                326912
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            }
+          ]
+        }
+      },
+      "cm0": {
+        "name": "iz18m_vision_1view",
+        "onnx": "artifacts/onnx/iz18m_vision_1view.onnx",
+        "om": "artifacts/om/iz18m_vision_1view_cm0.om",
+        "compile_mode": 0,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 6.94,
+        "ok": true,
+        "om_bytes": 6372065,
+        "warn_count": 25,
+        "sample_warns": [
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.2/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000]."
+        ],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/iz18m_vision_1view_cm0.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/iz18m_vision_1view_cm0.om",
+          "bytes": 6372065,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "cam",
+              "size": 602112,
+              "stride": 896,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                224,
+                224
+              ]
+            },
+            {
+              "index": 1,
+              "name": "task_buf",
+              "size": 48,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                12
+              ]
+            },
+            {
+              "index": 2,
+              "name": "work_buf",
+              "size": 1110272,
+              "stride": 1110272,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                277568
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 3,
+            "passed": 0,
+            "all_pass": false,
+            "cosine_min": 0.8954134583526727,
+            "cosine_mean": 0.9339740538356547,
+            "lsq_gain_min": 0.8936272635908489,
+            "lsq_gain_max": 0.9714716297106264,
+            "norm_ratio_min": 0.9980051732022099,
+            "norm_ratio_max": 0.9984771088595926,
+            "relative_l2_max": 0.4569023949999334,
+            "relative_l2_mean": 0.35116093740941223,
+            "max_abs_err_worst": 1.46470046043396,
+            "rmse_max": 0.4616822223048087,
+            "rmse_mean": 0.35488314010532823,
+            "liveness_all_pass": false
+          },
+          "per_sample": [
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9730086719051384,
+              "lsq_gain": 0.9714716297106264,
+              "norm_ratio": 0.9984203201483267,
+              "relative_l2": 0.2321634688400271,
+              "max_abs_err": 0.7574937343597412,
+              "rmse": 0.2348587627645231,
+              "truth_absmax": 3.312181234359741,
+              "device_absmax": 2.5546875,
+              "device_sha256": "68fa5981430da96887423914e9fa284b2ee615d8b48e33b854ab873fe9a5bb2c",
+              "truth_sha256": "2f386b6a0aecbcbd49fc3dcff7efba81ed5c45332ec2ae4d043514a030fb16d9"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.8954134583526727,
+              "lsq_gain": 0.8936272635908489,
+              "norm_ratio": 0.9980051732022099,
+              "relative_l2": 0.4569023949999334,
+              "max_abs_err": 1.46470046043396,
+              "rmse": 0.4616822223048087,
+              "truth_absmax": 2.530647039413452,
+              "device_absmax": 3.349609375,
+              "device_sha256": "ce7bd97b6993f9a5dab713b94e605fada601bd9c3d6e9ac87a57b3f79996e332",
+              "truth_sha256": "08cbba57ba9ea8426e3ad42e875d741290c8f021dd6f3d4d2183143a01f381ac"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9335000312491529,
+              "lsq_gain": 0.9320784123219935,
+              "norm_ratio": 0.9984771088595926,
+              "relative_l2": 0.36441694838827615,
+              "max_abs_err": 0.9148871898651123,
+              "rmse": 0.3681084352466528,
+              "truth_absmax": 3.283872604370117,
+              "device_absmax": 2.751953125,
+              "device_sha256": "38733a4aef6f082e464ba34c6eb20345a665866ba731df4c6a27f0576e4e7e5c",
+              "truth_sha256": "f686041a9893585a623a3b12909fe9a94319c75091f4384a8e9e3a8a40233d97"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "cam",
+              "moved": true,
+              "pass": false,
+              "delta_l2_device": 3.930315771595527,
+              "delta_l2_ref": 1.795700279823403,
+              "delta_direction_cosine": 0.7853875629548627,
+              "base_sha256": "68fa5981430da96887423914e9fa284b2ee615d8b48e33b854ab873fe9a5bb2c",
+              "pert_sha256": "022cdbfd29f8455937a599f35851ef8c54d4916eadc30b435eb2ae725787ce9e"
+            }
+          ]
+        }
+      },
+      "cm0_prof": {
+        "name": "iz18m_vision_1view_prof",
+        "onnx": "artifacts/onnx/iz18m_vision_1view.onnx",
+        "om": "artifacts/om/iz18m_vision_1view_cm0_prof.om",
+        "compile_mode": 0,
+        "online_model_type": 2,
+        "atc_rc": 0,
+        "compile_sec": 6.97,
+        "ok": true,
+        "om_bytes": 6372070,
+        "warn_count": 25,
+        "sample_warns": [
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.0/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.1/layernorm_after/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000].",
+          "[WARN][ParseParam][41] layer name [/vit/blocks.2/layernorm_before/LayerNormalization]: Epsilon[0.000000] should bigger than Minimum value of FP16[0.000000]."
+        ],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/iz18m_vision_1view_cm0_prof.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/iz18m_vision_1view_cm0_prof.om",
+          "bytes": 6372070,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "cam",
+              "size": 602112,
+              "stride": 896,
+              "dtype": 0,
+              "dims": [
+                1,
+                3,
+                224,
+                224
+              ]
+            },
+            {
+              "index": 1,
+              "name": "task_buf",
+              "size": 48,
+              "stride": 48,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                12
+              ]
+            },
+            {
+              "index": 2,
+              "name": "work_buf",
+              "size": 1110272,
+              "stride": 1110272,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                277568
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "iz18m_multiview_fusion": {
+      "cm1": {
+        "name": "iz18m_multiview_fusion",
+        "onnx": "artifacts/onnx/iz18m_multiview_fusion.onnx",
+        "om": "artifacts/om/iz18m_multiview_fusion_cm1.om",
+        "compile_mode": 1,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 0.58,
+        "ok": true,
+        "om_bytes": 1228184,
+        "warn_count": 0,
+        "sample_warns": [],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/iz18m_multiview_fusion_cm1.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/iz18m_multiview_fusion_cm1.om",
+          "bytes": 1228184,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "cls_left",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "index": 1,
+              "name": "cls_head",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "index": 2,
+              "name": "cls_right",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "index": 3,
+              "name": "task_buf",
+              "size": 64,
+              "stride": 64,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                16
+              ]
+            },
+            {
+              "index": 4,
+              "name": "work_buf",
+              "size": 1870336,
+              "stride": 1870336,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                467584
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 3,
+            "passed": 0,
+            "all_pass": false,
+            "cosine_min": 0.9999101571367544,
+            "cosine_mean": 0.9999223724178412,
+            "lsq_gain_min": 0.9372523111381893,
+            "lsq_gain_max": 0.9385518158067968,
+            "norm_ratio_min": 0.9373365241353424,
+            "norm_ratio_max": 0.9386154682058718,
+            "relative_l2_max": 0.06399325903364146,
+            "relative_l2_mean": 0.06313257715960759,
+            "max_abs_err_worst": 0.08090543746948242,
+            "rmse_max": 0.02440171555750865,
+            "rmse_mean": 0.02359695801518016,
+            "liveness_all_pass": true
+          },
+          "per_sample": [
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9999321847964038,
+              "lsq_gain": 0.9385518158067968,
+              "norm_ratio": 0.9386154682058718,
+              "relative_l2": 0.06241286359184815,
+              "max_abs_err": 0.07405304908752441,
+              "rmse": 0.02390178853004595,
+              "truth_absmax": 1.2488577365875244,
+              "device_absmax": 1.1748046875,
+              "device_sha256": "bb1f3d67e82da23b68140650ffff7384fae7fa53a2655df2066567166bcfd22b",
+              "truth_sha256": "b8925abdd4c7c20f1ff001627d2043ef55772577e0544b78959b61447ff0347a"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9999101571367544,
+              "lsq_gain": 0.9372523111381893,
+              "norm_ratio": 0.9373365241353424,
+              "relative_l2": 0.06399325903364146,
+              "max_abs_err": 0.08090543746948242,
+              "rmse": 0.02440171555750865,
+              "truth_absmax": 1.1473116874694824,
+              "device_absmax": 1.06640625,
+              "device_sha256": "eb38d81ab7b854624295c96b903faecbae3dfad6d2637a89c5bab6dd90096760",
+              "truth_sha256": "7332dc31bcecee026c3a8f4906ef3b040eca330a35b244c00ea7f6cfd4445f8a"
+            },
+            {
+              "pass": false,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9999247753203655,
+              "lsq_gain": 0.9380682907999329,
+              "norm_ratio": 0.9381388619952791,
+              "relative_l2": 0.06299160885333314,
+              "max_abs_err": 0.06408488750457764,
+              "rmse": 0.02248736995798588,
+              "truth_absmax": 0.9927958250045776,
+              "device_absmax": 0.9287109375,
+              "device_sha256": "01b88df62fff62bd8630a3255072c7664d9fe2daaa91e115fade880f77b4a5e7",
+              "truth_sha256": "1d20c747589f14cf2894161e2eacddb006f4b0743c172167995959b9aacc431b"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "cls_left",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 0.9368194157176729,
+              "delta_l2_ref": 1.0030330374465106,
+              "delta_direction_cosine": 0.9994130199472853,
+              "base_sha256": "bb1f3d67e82da23b68140650ffff7384fae7fa53a2655df2066567166bcfd22b",
+              "pert_sha256": "d7a48f188191337fb70cdcd30a9783af402465c2b7787ecc6d308dbed1c887f9"
+            },
+            {
+              "input": "cls_head",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 0.9900136582383304,
+              "delta_l2_ref": 1.0602244688405131,
+              "delta_direction_cosine": 0.999626081476056,
+              "base_sha256": "bb1f3d67e82da23b68140650ffff7384fae7fa53a2655df2066567166bcfd22b",
+              "pert_sha256": "b35c700d3a193274aeaee25a2f9be34a16fb6cb0fde0875b4130592a729a0474"
+            },
+            {
+              "input": "cls_right",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 0.9797025539217635,
+              "delta_l2_ref": 1.0442321125747565,
+              "delta_direction_cosine": 0.9995588873937434,
+              "base_sha256": "bb1f3d67e82da23b68140650ffff7384fae7fa53a2655df2066567166bcfd22b",
+              "pert_sha256": "28b2c076aae185f7709a3a307b206640a7ccc5e34be9ea0035a5477ff34cb41e"
+            }
+          ]
+        }
+      },
+      "cm1_prof": {
+        "name": "iz18m_multiview_fusion_prof",
+        "onnx": "artifacts/onnx/iz18m_multiview_fusion.onnx",
+        "om": "artifacts/om/iz18m_multiview_fusion_cm1_prof.om",
+        "compile_mode": 1,
+        "online_model_type": 2,
+        "atc_rc": 0,
+        "compile_sec": 0.58,
+        "ok": true,
+        "om_bytes": 1228189,
+        "warn_count": 0,
+        "sample_warns": [],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/iz18m_multiview_fusion_cm1_prof.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/iz18m_multiview_fusion_cm1_prof.om",
+          "bytes": 1228189,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "cls_left",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "index": 1,
+              "name": "cls_head",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "index": 2,
+              "name": "cls_right",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "index": 3,
+              "name": "task_buf",
+              "size": 64,
+              "stride": 64,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                16
+              ]
+            },
+            {
+              "index": 4,
+              "name": "work_buf",
+              "size": 1870336,
+              "stride": 1870336,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                467584
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            }
+          ]
+        }
+      },
+      "cm0": {
+        "name": "iz18m_multiview_fusion",
+        "onnx": "artifacts/onnx/iz18m_multiview_fusion.onnx",
+        "om": "artifacts/om/iz18m_multiview_fusion_cm0.om",
+        "compile_mode": 0,
+        "online_model_type": null,
+        "atc_rc": 0,
+        "compile_sec": 0.58,
+        "ok": true,
+        "om_bytes": 1227781,
+        "warn_count": 0,
+        "sample_warns": [],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/iz18m_multiview_fusion_cm0.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/iz18m_multiview_fusion_cm0.om",
+          "bytes": 1227781,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "cls_left",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "index": 1,
+              "name": "cls_head",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "index": 2,
+              "name": "cls_right",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "index": 3,
+              "name": "task_buf",
+              "size": 64,
+              "stride": 64,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                16
+              ]
+            },
+            {
+              "index": 4,
+              "name": "work_buf",
+              "size": 935424,
+              "stride": 935424,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                233856
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            }
+          ]
+        },
+        "libinstsim_gate": {
+          "summary": {
+            "count": 3,
+            "passed": 3,
+            "all_pass": true,
+            "cosine_min": 0.9997470386394366,
+            "cosine_mean": 0.9997740460143433,
+            "lsq_gain_min": 0.991465121220414,
+            "lsq_gain_max": 0.9929948465618059,
+            "norm_ratio_min": 0.9916773859586219,
+            "norm_ratio_max": 0.9932042680862028,
+            "relative_l2_max": 0.02350088432239724,
+            "relative_l2_mean": 0.02242894343288494,
+            "max_abs_err_worst": 0.024625927209854126,
+            "rmse_max": 0.008999958262071752,
+            "rmse_mean": 0.008390561163844078,
+            "liveness_all_pass": true
+          },
+          "per_sample": [
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9997470386394366,
+              "lsq_gain": 0.9926817008976376,
+              "norm_ratio": 0.9929328745485315,
+              "relative_l2": 0.02350088432239724,
+              "max_abs_err": 0.022908836603164673,
+              "rmse": 0.008999958262071752,
+              "truth_absmax": 1.2488577365875244,
+              "device_absmax": 1.236328125,
+              "device_sha256": "917a615093d8b568f9f07ac4ee01cddd220d40b4479204129965b25d59896eb2",
+              "truth_sha256": "b8925abdd4c7c20f1ff001627d2043ef55772577e0544b78959b61447ff0347a"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9997859538382005,
+              "lsq_gain": 0.991465121220414,
+              "norm_ratio": 0.9916773859586219,
+              "relative_l2": 0.02222150716979422,
+              "max_abs_err": 0.024625927209854126,
+              "rmse": 0.008473437755864233,
+              "truth_absmax": 1.1473116874694824,
+              "device_absmax": 1.1259765625,
+              "device_sha256": "16112f307f95ba7def5c4efca2566de779d07a04d4fcb105b7d2bf17969f29c1",
+              "truth_sha256": "7332dc31bcecee026c3a8f4906ef3b040eca330a35b244c00ea7f6cfd4445f8a"
+            },
+            {
+              "pass": true,
+              "finite": true,
+              "nonzero": true,
+              "numel": 192,
+              "cosine": 0.9997891455653928,
+              "lsq_gain": 0.9929948465618059,
+              "norm_ratio": 0.9932042680862028,
+              "relative_l2": 0.021564438806463367,
+              "max_abs_err": 0.020099401473999023,
+              "rmse": 0.007698287473596251,
+              "truth_absmax": 0.9927958250045776,
+              "device_absmax": 0.9912109375,
+              "device_sha256": "3c617cdb3c1037386bc8fdf3cd5dabb097cd572e19711c9ebaf8c0b17f3396f0",
+              "truth_sha256": "1d20c747589f14cf2894161e2eacddb006f4b0743c172167995959b9aacc431b"
+            }
+          ],
+          "liveness": [
+            {
+              "input": "cls_left",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 0.9955652641782623,
+              "delta_l2_ref": 1.0030330374465106,
+              "delta_direction_cosine": 0.9884783181667911,
+              "base_sha256": "917a615093d8b568f9f07ac4ee01cddd220d40b4479204129965b25d59896eb2",
+              "pert_sha256": "011948cf747ee5bed1a40b2c33f3653bc48fa5b92ea53b0e0784125163b22b73"
+            },
+            {
+              "input": "cls_head",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 1.0697935449543043,
+              "delta_l2_ref": 1.0602244688405131,
+              "delta_direction_cosine": 0.9953672430557389,
+              "base_sha256": "917a615093d8b568f9f07ac4ee01cddd220d40b4479204129965b25d59896eb2",
+              "pert_sha256": "4836f20095a4eab9ceeffc3fe2c84022b30c28b0841882c20638d9a65545ed30"
+            },
+            {
+              "input": "cls_right",
+              "moved": true,
+              "pass": true,
+              "delta_l2_device": 1.0301057382991752,
+              "delta_l2_ref": 1.0442321125747565,
+              "delta_direction_cosine": 0.9930675151562899,
+              "base_sha256": "917a615093d8b568f9f07ac4ee01cddd220d40b4479204129965b25d59896eb2",
+              "pert_sha256": "57d2665c0bc45132d083880574027644e0002fe283956b0382ad34c4fb8211d5"
+            }
+          ]
+        }
+      },
+      "cm0_prof": {
+        "name": "iz18m_multiview_fusion_prof",
+        "onnx": "artifacts/onnx/iz18m_multiview_fusion.onnx",
+        "om": "artifacts/om/iz18m_multiview_fusion_cm0_prof.om",
+        "compile_mode": 0,
+        "online_model_type": 2,
+        "atc_rc": 0,
+        "compile_sec": 0.57,
+        "ok": true,
+        "om_bytes": 1227786,
+        "warn_count": 0,
+        "sample_warns": [],
+        "sample_errors": [],
+        "cpu_mentions": 0,
+        "log": "artifacts/om/iz18m_multiview_fusion_cm0_prof.atc.log",
+        "model_desc": {
+          "path": "/work/artifacts/om/iz18m_multiview_fusion_cm0_prof.om",
+          "bytes": 1227786,
+          "inputs": [
+            {
+              "index": 0,
+              "name": "cls_left",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "index": 1,
+              "name": "cls_head",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "index": 2,
+              "name": "cls_right",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            },
+            {
+              "index": 3,
+              "name": "task_buf",
+              "size": 64,
+              "stride": 64,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                16
+              ]
+            },
+            {
+              "index": 4,
+              "name": "work_buf",
+              "size": 935424,
+              "stride": 935424,
+              "dtype": 0,
+              "dims": [
+                1,
+                1,
+                1,
+                233856
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "output",
+              "size": 768,
+              "stride": 768,
+              "dtype": 0,
+              "dims": [
+                1,
+                192
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "schema": "intact_zero.hi3403_v101_compile_and_libinstsim_gate.v1",
+  "soc_version": "SS928V100",
+  "npu_arch": "V101",
+  "production_eligible": false
+}

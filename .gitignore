@@ -1,0 +1,15 @@
+# Large external clones, downloaded weights, and generated build outputs
+upstream/
+checkpoints/
+artifacts/
+board/*.aarch64
+board/out/
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+*.om
+*.onnx
+*.bin
+*.pt
+*.tar.gz

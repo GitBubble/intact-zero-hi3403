@@ -24,6 +24,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include <unistd.h>
 
 #include "svp_acl.h"
 #include "svp_acl_ext.h"
@@ -303,6 +304,113 @@ static int save_output0(resident_om_t *m, const char *path)
     return wr == sz ? 0 : -1;
 }
 
+static int read_exact(FILE *fp, void *buf, size_t n)
+{
+    if (n == 0) return 0;
+    return fread(buf, 1, n, fp) == n ? 0 : -1;
+}
+
+static int write_exact(FILE *fp, const void *buf, size_t n)
+{
+    if (n == 0) return 0;
+    return fwrite(buf, 1, n, fp) == n ? 0 : -1;
+}
+
+/*
+ * Persistent binary stdin/stdout RPC mode (--serve).
+ * Keeps up to 3 models (0=encoder, 1=actor, 2=predictor) resident in NPU DDR
+ * for live closed-loop control with per-call hardware timing and name-bound I/O.
+ */
+static int serve_loop(resident_om_t *enc, resident_om_t *act, resident_om_t *pred, FILE *rpc_out)
+{
+    resident_om_t *slots[3] = {enc, act, pred};
+    uint32_t last_slot = 0xFFFFFFFFu;
+
+    for (;;) {
+        uint32_t hdr[3] = {0, 0, 0}; /* slot, req_flags, n_inputs */
+        if (fread(hdr, sizeof(uint32_t), 3, stdin) != 3) {
+            return feof(stdin) ? 0 : -1;
+        }
+        uint32_t slot = hdr[0];
+        uint32_t req_flags = hdr[1];
+        uint32_t n_inputs = hdr[2];
+        if (slot == 0xFFFFFFFFu) {
+            return 0;
+        }
+
+        uint32_t status = 0;
+        double hw_ms = 0.0;
+        uint32_t out_len = 0;
+        void *out_addr = NULL;
+
+        if (slot >= 3 || !slots[slot] || !slots[slot]->loaded) {
+            fprintf(stderr, "ERROR: --serve invalid or unloaded slot %u\n", slot);
+            return -1;
+        }
+        resident_om_t *m = slots[slot];
+
+        for (uint32_t i = 0; i < n_inputs; i++) {
+            uint32_t name_len = 0;
+            if (read_exact(stdin, &name_len, sizeof(name_len)) != 0 || name_len == 0 || name_len >= 256) {
+                fprintf(stderr, "ERROR: --serve bad input name_len %u\n", name_len);
+                return -1;
+            }
+            char name_buf[256];
+            if (read_exact(stdin, name_buf, name_len) != 0) return -1;
+            name_buf[name_len] = '\0';
+
+            uint32_t data_len = 0;
+            if (read_exact(stdin, &data_len, sizeof(data_len)) != 0) return -1;
+
+            size_t idx = 0;
+            svp_acl_error ret = svp_acl_mdl_get_input_index_by_name(m->desc, name_buf, &idx);
+            if (ret != SVP_ACL_SUCCESS || idx >= m->user_inputs) {
+                fprintf(stderr, "ERROR: --serve input '%s' not found in %s (ret=%d)\n",
+                        name_buf, m->path, ret);
+                return -1;
+            }
+            svp_acl_data_buffer *buf = svp_acl_mdl_get_dataset_buffer(m->inputs, idx);
+            void *addr = svp_acl_get_data_buffer_addr(buf);
+            size_t sz = svp_acl_get_data_buffer_size(buf);
+            if ((size_t)data_len != sz) {
+                fprintf(stderr, "ERROR: --serve input '%s' size mismatch got %u expected %zu\n",
+                        name_buf, data_len, sz);
+                return -1;
+            }
+            if (read_exact(stdin, addr, sz) != 0) return -1;
+            svp_acl_rt_mem_flush(addr, sz);
+        }
+
+        /* Optional settle pass on model switch (bit 0) or unconditional (bit 1) */
+        int do_settle = ((req_flags & 1u) && (last_slot != slot)) || ((req_flags & 2u) != 0);
+        if (do_settle) {
+            if (exec_om(m) != 0) {
+                status = 1;
+            }
+        }
+        if (status == 0) {
+            double t0 = now_ms();
+            if (exec_om(m) != 0) {
+                status = 2;
+            } else {
+                hw_ms = now_ms() - t0;
+                svp_acl_data_buffer *obuf = svp_acl_mdl_get_dataset_buffer(m->outputs, 0);
+                out_addr = svp_acl_get_data_buffer_addr(obuf);
+                size_t osz = svp_acl_get_data_buffer_size(obuf);
+                svp_acl_rt_mem_invalidate(out_addr, osz);
+                out_len = (uint32_t)osz;
+                last_slot = slot;
+            }
+        }
+
+        if (write_exact(rpc_out, &status, sizeof(status)) != 0) return -1;
+        if (write_exact(rpc_out, &hw_ms, sizeof(hw_ms)) != 0) return -1;
+        if (write_exact(rpc_out, &out_len, sizeof(out_len)) != 0) return -1;
+        if (out_len > 0 && write_exact(rpc_out, out_addr, out_len) != 0) return -1;
+        fflush(rpc_out);
+    }
+}
+
 static void print_stats_json(FILE *fp, const char *name, double *samples, size_t n)
 {
     double *tmp = (double *)malloc(n * sizeof(double));
@@ -345,11 +453,12 @@ int main(int argc, char **argv)
     const char *enc_out = NULL, *act_out = NULL, *pred_out = NULL;
     const char *acl_config = NULL, *json_out = NULL;
     size_t warmup = 5, repeat = 50, horizon = 5;
-    int device_id = 0, inspect_only = 0, single_mode = 0;
+    int device_id = 0, inspect_only = 0, single_mode = 0, serve_mode = 0;
 
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--inspect") == 0) inspect_only = 1;
         else if (strcmp(argv[i], "--single") == 0) single_mode = 1;
+        else if (strcmp(argv[i], "--serve") == 0) serve_mode = 1;
         else if (strcmp(argv[i], "--encoder-om") == 0 && i + 1 < argc) enc_om = argv[++i];
         else if (strcmp(argv[i], "--actor-om") == 0 && i + 1 < argc) act_om = argv[++i];
         else if (strcmp(argv[i], "--predictor-om") == 0 && i + 1 < argc) pred_om = argv[++i];
@@ -370,9 +479,24 @@ int main(int argc, char **argv)
         else if (strcmp(argv[i], "--device") == 0 && i + 1 < argc) device_id = atoi(argv[++i]);
         else { usage(argv[0]); return 2; }
     }
-    if (!enc_om || (!inspect_only && !single_mode && repeat == 0)) {
+    if (!enc_om || (!inspect_only && !single_mode && !serve_mode && repeat == 0)) {
         usage(argv[0]);
         return 2;
+    }
+
+    FILE *rpc_out = NULL;
+    if (serve_mode) {
+        /* Isolate binary RPC stream from any library printf() banners on fd 1 */
+        int rpc_fd = dup(STDOUT_FILENO);
+        if (rpc_fd < 0 || dup2(STDERR_FILENO, STDOUT_FILENO) < 0) {
+            fprintf(stderr, "ERROR: failed to isolate --serve stdout fd\n");
+            return 1;
+        }
+        rpc_out = fdopen(rpc_fd, "wb");
+        if (!rpc_out) {
+            fprintf(stderr, "ERROR: fdopen(rpc_fd) failed\n");
+            return 1;
+        }
     }
 
     svp_acl_error ret = svp_acl_init(acl_config);
@@ -410,6 +534,11 @@ int main(int argc, char **argv)
 
     if (act_om && load_resident_om(&act, act_om) != 0) goto cleanup;
     if (pred_om && load_resident_om(&pred, pred_om) != 0) goto cleanup;
+
+    if (serve_mode) {
+        rc = (serve_loop(&enc, &act, &pred, rpc_out) == 0) ? 0 : 1;
+        goto cleanup;
+    }
 
     for (size_t i = 0; i < enc_in_cnt; i++) {
         if (load_input_spec(&enc, i, enc_ins[i]) != 0) goto cleanup;

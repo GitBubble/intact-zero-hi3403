@@ -250,10 +250,10 @@ def compose_frame(
     draw.text((36, 54), sub, fill=(139, 148, 158), font=fonts["sub"])
 
     # Status pill on top-right
-    pill_txt = "LIVE ORANGEPI 3403 SILICON" if board_info else "HI3403 V101 LIBINSTSIM VERIFIED"
+    pill_txt = "ORANGEPI 3403 BENCHMARKED" if board_info else "HI3403 V101 LIBINSTSIM VERIFIED"
     pill_col = (22, 163, 74) if board_info else (37, 99, 235)
     draw.rounded_rectangle((W - 332, 20, W - 28, 56), radius=8, fill=pill_col)
-    draw.text((W - 316, 30), pill_txt, fill=(255, 255, 255), font=fonts["badge"])
+    draw.text((W - 314, 30), pill_txt, fill=(255, 255, 255), font=fonts["badge"])
 
     fp = ep_data["fp32"]
     npu = ep_data["npu"]
@@ -321,12 +321,12 @@ def compose_frame(
             h1_hz = sadl_b.get("direct_h1_loop", {}).get("hz_p50", 0.0)
             enc_ms = sadl_b.get("encoder", {}).get("p50_ms", 0.0)
             parity_map = board_info.get("silicon_vs_libinstsim", {})
-            n_ok = sum(1 for v in parity_map.values() if v.get("byte_exact"))
+            n_ok = sum(1 for v in parity_map.values() if v.get("silicon_numeric_pass", v.get("byte_exact")))
             n_tot = len(parity_map)
-            sub_s = f"Enc {enc_ms:.1f}ms | {n_ok}/{n_tot} byte-exact vs sim"
+            sub_s = f"Enc {enc_ms:.1f}ms | {n_ok}/{n_tot} silicon-OK"
             if iz_b and "encoder" in iz_b:
                 iz_3cam = 3.0 * iz_b["encoder"]["p50_ms"] + iz_b.get("actor", {}).get("p50_ms", 0.0)
-                sub_s = f"Enc {enc_ms:.1f}ms | 18M 3-cam ~{iz_3cam:.1f}ms | {n_ok}/{n_tot} exact"
+                sub_s = f"Enc {enc_ms:.1f}ms | 18M 3cam {iz_3cam:.1f}ms | {n_ok}/{n_tot} OK"
             cards.append(("OrangePi 3403 Silicon", f"{h1_ms:.2f} ms ({h1_hz:.1f} Hz)", sub_s, (250, 204, 21)))
         else:
             cards.append(("OrangePi 3403 Target", "SS928 / Hi3403 V101", "AArch64 svp_acl runner ready", (250, 204, 21)))

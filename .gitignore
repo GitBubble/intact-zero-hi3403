@@ -2,6 +2,8 @@
 upstream/
 checkpoints/
 artifacts/
+.venv_pusht/
+.venv/
 board/*.aarch64
 board/out/
 __pycache__/

@@ -8,7 +8,32 @@ set -euo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
 chmod +x ./intact_hi3403_runner.aarch64
-export LD_LIBRARY_PATH="/root/pico_default_smoke/lib:/opt/lib/npu:/usr/lib:${LD_LIBRARY_PATH:-}"
+export LD_LIBRARY_PATH="/usr/lib/svp_npu:/root/pico_default_smoke/lib:/opt/lib/npu:/usr/lib:${LD_LIBRARY_PATH:-}"
+
+# On OrangePi AI Fly (6.6.86-hi3403 community ot_svp_npu driver), /usr/lib/svp_npu/libsvp_acl.so
+# omits peer SVP libraries from DT_NEEDED; preload them automatically when present.
+if [[ -f /usr/lib/svp_npu/libsvp_acl.so && -z "${SVP_NO_PRELOAD:-}" ]]; then
+  _preload=""
+  for _lib in \
+    /usr/lib/libsecurec.so \
+    /usr/lib/svp_npu/libprotobuf-c.so.1 \
+    /usr/lib/libot_osal.so \
+    /usr/lib/libot_base.so \
+    /usr/lib/libot_irq.so \
+    /usr/lib/libot_sys.so \
+    /usr/lib/libss_voice_engine.so \
+    /usr/lib/libss_upvqe.so \
+    /usr/lib/libss_dnvqe.so \
+    /usr/lib/libss_mpi.so \
+    /usr/lib/svp_npu/libsvp_aicpu.so; do
+    if [[ -f "$_lib" ]]; then
+      _preload="${_preload:+${_preload}:}${_lib}"
+    fi
+  done
+  if [[ -n "$_preload" ]]; then
+    export LD_PRELOAD="${_preload}${LD_PRELOAD:+:${LD_PRELOAD}}"
+  fi
+fi
 
 WARMUP="${WARMUP:-10}"
 REPEAT="${REPEAT:-50}"

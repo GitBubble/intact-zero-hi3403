@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """Build & gate the v0.2 PICO-friendly Hi3403 V101 OM suite for BOTH TwoRoom-v1
 and PushT-v1 (official zju3dv/SADL SharedJEPA 8.99M):
   - Encoders:  Conv2d(14x14) + CLS-only L12 + BN-fold + --matmul_per_channel_enable=1 --gelu_high_precision_mode=1

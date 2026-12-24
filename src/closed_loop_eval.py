@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """Real closed-loop TwoRoom-v1 control evaluation under Hi3403/SS928 V101
 quantized NPU simulation (libinstsim).
 

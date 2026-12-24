@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """Export clean, static-shape, BN-folded, Hi3403/SS928 ATC-friendly ONNX models
 and real in-distribution ATC IFMR calibration image_lists for:
   1. Official zju3dv/INTACT-JEPA E1 TwoRoom (~20.95M real weights)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """~18.0M 3-View INTACT-Zero Architecture for Hi3403/SS928 NPU Profiling.
 
 PROVENANCE NOTE (strictly disclosed):

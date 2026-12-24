@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """PushT-v1 calibration, Hi3403/SS928 V101 ATC compilation, libinstsim numeric &
 liveness gate, and closed-loop PushT-v1 evaluation for official zju3dv/SADL
 SharedJEPA (~8.99M multi-task generalist).

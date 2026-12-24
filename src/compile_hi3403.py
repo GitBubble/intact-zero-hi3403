@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """Track A Hi3403/SS928 (V101) ATC compiler + libinstsim numeric & liveness gate.
 
 Compiles exported ONNX subgraphs inside linux/amd64 Docker (svp-pico-amd64:latest)

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 # Live OrangePi 3403 (Hi3403 / SS928) v0.2 verification & closed-loop runner:
 #   1. Verifies 6/6 v0.2 Conv1x1+SingleMask(-25) OMs against PC libinstsim float32
 #   2. Runs 10 live silicon closed-loop TwoRoom-v1 episodes (H5/RH5)

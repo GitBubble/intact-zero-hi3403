@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """Self-contained LIVE OrangePi 3403 (Hi3403/SS928) silicon verification and
 closed-loop TwoRoom-v1 + PushT-v1 benchmark driver.
 

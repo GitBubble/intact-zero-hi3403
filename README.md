@@ -110,5 +110,5 @@ TwoRoom / PushT 224x224 RGB ──→ StaticViTEncoder (.om, 7.62 MB, 15.25 ms, 
 </p>
 
 <p align="center">
-  <sub>MIT License · Built on zju3dv/INTACT-JEPA &amp; zju3dv/SADL for HiSilicon Hi3403 / SS928</sub>
+  <sub><a href="LICENSE">MIT License</a> · <a href="THIRD_PARTY_LICENSES.md">Third-Party Notices</a> · Built on zju3dv/INTACT-JEPA &amp; zju3dv/SADL for HiSilicon Hi3403 / SS928</sub>
 </p>

@@ -1,5 +1,5 @@
 /*
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: MIT
  *
  * INTACT / INTACT-Zero Persistent Multi-Model SVP_ACL Runtime & Benchmark
  * for HiSilicon Hi3403 / SS928 (OrangePi 3403 / Euler Pi 2.0, PICO V101).

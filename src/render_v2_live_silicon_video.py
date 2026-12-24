@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """Render 1280x720 H.264 MP4 and lightweight GitHub Hero GIF comparing:
   - Left:  PyTorch FP32 reference (official zju3dv/SADL SharedJEPA 8.99M)
   - Right: LIVE OrangePi 3403 (Hi3403/SS928 V101) NPU silicon closed-loop

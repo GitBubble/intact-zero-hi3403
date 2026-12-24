@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """Standalone pixel-exact TwoRoom-v1 simulator (faithful port of
 stable-worldmodel==0.1.0 stable_worldmodel/envs/two_room/env.py + expert_policy.py,
 with zero gymnasium/swm dependency).

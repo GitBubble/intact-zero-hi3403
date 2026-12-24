@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """Standalone pixel-exact PushT-v1 simulator (faithful port of
 stable-worldmodel==0.1.0 stable_worldmodel/envs/pusht/env.py + DrawOptions,
 using pymunk physics + pure OpenCV headless rendering with zero pygame/SDL

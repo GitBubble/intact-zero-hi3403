@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 # One-command deployment, silicon-vs-libinstsim byte-parity verification, and
 # paired latency benchmark on OrangePi 3403 (Hi3403 / SS928, PICO V101).
 #

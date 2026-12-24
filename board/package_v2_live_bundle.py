@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """Package self-contained v0.2 live OrangePi 3403 closed-loop bundle:
   - 6 v0.2 Conv1x1 + Single-Mask(-25.0) Hi3403 V101 OMs (TwoRoom + PushT)
   - intact_hi3403_runner.aarch64 (with persistent --serve binary RPC)

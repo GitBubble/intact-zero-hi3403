@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """PICO/Hi3403 hardware-friendly rewrite of SADL SharedCore (actor + predictor):
   1. Eliminates tiny sliced-concat loop attention (`for t in range(3)`) in favor
      of mathematically identical single-tensor masked attention (`T=3` for actor,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """Strict PICO / Hi3403 (SS928) numeric & liveness gate library.
 
 Implements the pico-quant gate contract:

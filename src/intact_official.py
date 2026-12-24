@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """Standalone PyTorch implementation and exact weight loader for official
 zju3dv/INTACT-JEPA (~20.96M) and zju3dv/SADL SharedJEPA (~9.00M) checkpoints.
 

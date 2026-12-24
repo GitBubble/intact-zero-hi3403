@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """Package a self-contained OrangePi 3403 (Hi3403 / SS928) deployment bundle
 (tar.gz + unpacked staging dir) with AArch64 runner, verified .om models,
 real stride-packed input fixtures, PC libinstsim golden output SHA-256 hashes,

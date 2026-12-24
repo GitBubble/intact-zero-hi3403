@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 # Build intact_hi3403_runner for OrangePi 3403 (SS928 / Hi3403 AArch64)
 #
 # Mode 1 (Cross-compile on Mac/x86 with svp-pico-aarch64-tc Docker + acllib stub):

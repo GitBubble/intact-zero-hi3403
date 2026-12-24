@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """Ensure every .om staged for OrangePi 3403 has name-bound s0.in_<name>.bin
 fixtures and golden PC libinstsim s0.out.bin produced by intact_hi3403_runner_x86."""
 from __future__ import annotations

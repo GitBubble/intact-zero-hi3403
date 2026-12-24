@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 # Self-contained on-board verification & latency benchmark script.
 # Run directly on OrangePi 3403 (Hi3403 / SS928) inside the extracted bundle dir:
 #   bash run_on_orangepi.sh

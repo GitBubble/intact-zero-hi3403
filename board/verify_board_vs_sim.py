@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """Verify OrangePi 3403 silicon outputs against PC libinstsim outputs (byte-exact
 self-consistency gate) and against FP32 ORT reference, and summarize board timing."""
 from __future__ import annotations
